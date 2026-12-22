@@ -34,7 +34,8 @@
                     "type": "video",
                     "src": "/img/portfolio/loranj/loranj-demo.mov",
                     "alt": "Screen recording walking through the Loranj platform",
-                    "playbackRate": 2
+                    "playbackRate": 2,
+                    "loop": true
                 }
             ]
         },

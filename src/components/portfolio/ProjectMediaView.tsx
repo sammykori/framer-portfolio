@@ -74,8 +74,10 @@ function ProjectMediaView({
                 autoPlay={autoplay}
                 controls={!autoplay}
                 preload="metadata"
-                className={`w-full h-full bg-black ${
-                    autoplay ? "object-cover" : "object-contain"
+                className={`w-full h-full ${
+                    autoplay
+                        ? "object-cover object-top"
+                        : "object-contain bg-black"
                 } ${className}`}
             />
         )
