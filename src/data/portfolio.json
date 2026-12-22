@@ -53,7 +53,15 @@
                 "Product pages for Loranj and Borderless that link out to each product",
                 "A clear four-step process (discover, design, build, launch and look after) leading to a free 30-minute consultation"
             ],
-            "link": "https://webbedglobal.co.uk"
+            "link": "https://webbedglobal.co.uk",
+            "media": [
+                {
+                    "type": "video",
+                    "src": "/img/portfolio/webbed-global/wg-website-clip.mov",
+                    "alt": "Screen recording scrolling through the Webbed Global website",
+                    "loop": true
+                }
+            ]
         },
         {
             "slug": "liga",
@@ -142,7 +150,15 @@
                 "Guardrails and evaluation suite for the AI assistant",
                 "Personalised checklists for visas and settling in"
             ],
-            "link": "https://borderless.webbedglobal.co.uk/"
+            "link": "https://borderless.webbedglobal.co.uk/",
+            "media": [
+                {
+                    "type": "video",
+                    "src": "/img/portfolio/borderless/website-clip.mov",
+                    "alt": "Screen recording of the Borderless website",
+                    "loop": true
+                }
+            ]
         },
         {
             "slug": "focalpoint",

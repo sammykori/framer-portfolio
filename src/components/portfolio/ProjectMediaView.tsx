@@ -10,6 +10,9 @@ type ProjectMediaViewProps = {
     fallbackSubtitle?: string
     sizes: string
     priority?: boolean
+    // Cards: show the first frame and play only while hovered, so a grid of
+    // videos doesn't download them all up front
+    hoverToPlay?: boolean
     className?: string
 }
 
@@ -21,6 +24,7 @@ function ProjectMediaView({
     fallbackSubtitle,
     sizes,
     priority,
+    hoverToPlay = false,
     className = "",
 }: ProjectMediaViewProps) {
     const reduceMotion = useReducedMotion()
@@ -57,6 +61,29 @@ function ProjectMediaView({
         // Short clips loop silently like a GIF (reduced-motion users get
         // controls instead). Longer demos wait for a click so visitors don't
         // download a big file they never watch.
+        if (hoverToPlay) {
+            return (
+                <video
+                    ref={videoRef}
+                    onLoadedMetadata={(event) =>
+                        applyPlaybackRate(event.currentTarget)
+                    }
+                    src={media.poster ? media.src : `${media.src}#t=0.1`}
+                    poster={media.poster}
+                    aria-label={media.alt}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onMouseEnter={(event) => {
+                        if (!reduceMotion) event.currentTarget.play()
+                    }}
+                    onMouseLeave={(event) => event.currentTarget.pause()}
+                    className={`w-full h-full object-cover object-top ${className}`}
+                />
+            )
+        }
+
         const autoplay = media.loop && !reduceMotion
         return (
             <video

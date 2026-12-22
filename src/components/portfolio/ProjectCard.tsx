@@ -15,10 +15,14 @@ type ProjectCardProps = {
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
+    // A recording beats a static thumbnail; fall back to the card image
+    const video = project.media?.find((item) => item.type === "video")
     const thumbnail = thumbnailOf(project)
-    const card = thumbnail
-        ? { type: "image" as const, src: thumbnail, alt: project.name }
-        : undefined
+    const card =
+        video ??
+        (thumbnail
+            ? { type: "image" as const, src: thumbnail, alt: project.name }
+            : undefined)
     return (
         <motion.li variants={staggerChildFadeUp} className="w-full">
             <Link
@@ -34,6 +38,7 @@ function ProjectCard({ project }: ProjectCardProps) {
                         <ProjectMediaView
                             media={card}
                             fallbackTitle={project.name}
+                            hoverToPlay
                             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                             className="group-hover:scale-105 transition-transform duration-500"
                         />
