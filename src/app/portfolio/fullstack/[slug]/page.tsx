@@ -16,7 +16,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const project = getFullstackProject((await params).slug)
-    return { title: project ? `${project.name} | Sammy Kori` : "Not found" }
+    return project
+        ? { title: project.name, description: project.summary }
+        : { title: "Not found" }
 }
 
 export default async function FullstackDetailPage({ params }: Props) {

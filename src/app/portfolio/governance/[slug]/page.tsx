@@ -11,7 +11,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const item = getGovernanceWork((await params).slug)
-    return { title: item ? `${item.title} | Sammy Kori` : "Not found" }
+    return item
+        ? { title: item.title, description: item.description }
+        : { title: "Not found" }
 }
 
 export default async function GovernanceDetailPage({ params }: Props) {

@@ -2,7 +2,7 @@ import NavigationMenu from "@/components/sections/NavigationMenu"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-    title: "Portfolio | Sammy Kori",
+    title: { absolute: "Portfolio | Sammy Kori", template: "%s | Sammy Kori" },
     description: "Full stack development and AI governance work by Sammy Kori",
 }
 
