@@ -1,5 +1,6 @@
 "use client"
 import Image from "next/image"
+import { useEffect, useRef } from "react"
 import { useReducedMotion } from "motion/react"
 import type { ProjectMedia } from "@/data/portfolio"
 
@@ -23,6 +24,17 @@ function ProjectMediaView({
     className = "",
 }: ProjectMediaViewProps) {
     const reduceMotion = useReducedMotion()
+    const videoRef = useRef<HTMLVideoElement>(null)
+    const playbackRate = media?.type === "video" ? (media.playbackRate ?? 1) : 1
+
+    // There's no HTML attribute for speed; it's set on the element. Setting
+    // defaultPlaybackRate too stops a reload or replay resetting it to 1x.
+    const applyPlaybackRate = (video: HTMLVideoElement | null) => {
+        if (!video) return
+        video.defaultPlaybackRate = playbackRate
+        video.playbackRate = playbackRate
+    }
+    useEffect(() => applyPlaybackRate(videoRef.current))
 
     if (!media) {
         return (
@@ -42,20 +54,29 @@ function ProjectMediaView({
     }
 
     if (media.type === "video") {
-        // Recordings loop silently like a GIF; reduced-motion users get
-        // controls and press play themselves.
+        // Short clips loop silently like a GIF (reduced-motion users get
+        // controls instead). Longer demos wait for a click so visitors don't
+        // download a big file they never watch.
+        const autoplay = media.loop && !reduceMotion
         return (
             <video
-                src={media.src}
+                ref={videoRef}
+                onLoadedMetadata={(event) =>
+                    applyPlaybackRate(event.currentTarget)
+                }
+                // #t=0.1 makes Safari show the first frame when there's no poster
+                src={media.poster ? media.src : `${media.src}#t=0.1`}
                 poster={media.poster}
                 aria-label={media.alt}
-                muted
-                loop
+                muted={media.loop}
+                loop={media.loop}
                 playsInline
-                autoPlay={!reduceMotion}
-                controls={!!reduceMotion}
+                autoPlay={autoplay}
+                controls={!autoplay}
                 preload="metadata"
-                className={`w-full h-full object-cover ${className}`}
+                className={`w-full h-full bg-black ${
+                    autoplay ? "object-cover" : "object-contain"
+                } ${className}`}
             />
         )
     }

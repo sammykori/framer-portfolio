@@ -29,7 +29,14 @@
                 "UK-hosted personal data, encrypted at rest and separated by agency at the database level, with consent wording and time stored for every opt-in"
             ],
             "link": "https://loranj.com",
-            "media": []
+            "media": [
+                {
+                    "type": "video",
+                    "src": "/img/portfolio/loranj/loranj-demo.mov",
+                    "alt": "Screen recording walking through the Loranj platform",
+                    "playbackRate": 2
+                }
+            ]
         },
         {
             "slug": "webbed-global",

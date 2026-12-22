@@ -11,7 +11,10 @@ featured block on /portfolio; all items appear in the gallery on /portfolio/full
 ]
 ```
 
-- Recordings: MP4 (H.264), 16:9, muted, ideally 10–30 seconds and under ~8 MB. They loop silently.
+- Recordings: MP4 or MOV with H.264 (macOS screen recordings are H.264 by default).
+  - Demos: shown with play controls and only downloaded when played, so length is fine.
+  - Add `"playbackRate": 2` to play a recording at double speed (1.5 also works well).
+  - Short clips: add `"loop": true` to autoplay muted on a loop like a GIF. Keep these under ~10 s and ~5 MB.
 - Screenshots: PNG or JPG, 16:9, at least 1600px wide. Next.js resizes them.
 - `alt` says what the viewer is looking at; recruiters using screen readers rely on it.
 - Hide any real customer or entrant data before recording.

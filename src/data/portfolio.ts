@@ -6,6 +6,10 @@ export type ProjectMedia = {
     src: string // under /public, e.g. /img/portfolio/loranj/dashboard.png
     alt: string // what the screenshot or recording shows
     poster?: string // video only: still image shown before it plays
+    // video only: true = short clip that autoplays muted on a loop like a GIF;
+    // otherwise it's a demo with controls that downloads only when played
+    loop?: boolean
+    playbackRate?: number // video only: e.g. 2 plays a long demo at double speed
 }
 
 export type FullstackProject = {
