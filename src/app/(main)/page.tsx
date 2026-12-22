@@ -2,6 +2,7 @@
 import {
     motion,
     transform,
+    useReducedMotion,
     useMotionValue,
     useScroll,
     useTransform,
@@ -14,6 +15,7 @@ import Link from "next/link"
 import { contact } from "@/data/contact"
 
 export default function Home() {
+    const reduceMotion = useReducedMotion()
     const containerRef = useRef(null)
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -204,7 +206,7 @@ export default function Home() {
                             <motion.p
                                 style={{
                                     opacity: text5p1Opacity,
-                                    rotateX: text5p1Rotate,
+                                    rotateX: reduceMotion ? 0 : text5p1Rotate,
                                     transformOrigin: "top",
                                 }}
                                 className="text-2xl md:text-4xl whitespace-nowrap"

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono, Nixie_One } from "next/font/google"
 import "./globals.css"
 import { contact } from "@/data/contact"
+import MotionProvider from "@/components/MotionProvider"
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -49,7 +50,7 @@ export default function RootLayout({
             <body
                 className={`${geistSans.variable} ${geistMono.variable} ${nixie.variable} antialiased`}
             >
-                {children}
+                <MotionProvider>{children}</MotionProvider>
             </body>
         </html>
     )
