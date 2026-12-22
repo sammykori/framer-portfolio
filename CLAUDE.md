@@ -1,8 +1,12 @@
 # Sammy Kori — portfolio & blog
 
-Personal site for Sammy Kori. Its job is to convince **UK recruiters and hiring managers** that Sammy is
-both a **senior fullstack engineer** and an **AI governance manager**: equal weight, one person who builds
-AI-powered systems _and_ knows how to govern them. Every UI or content change should be judged against that.
+Personal site for Sammy Kori. Its job is to convince **UK recruiters and hiring managers** to interview Sammy
+for **Senior Full Stack Engineer / Product Engineer** roles (London, UK). **AI governance is a genuine interest,
+not the job target**: it shows up as a differentiator (blog, a portfolio section, how AI features get shipped),
+never as the headline. Every UI or content change should be judged against that.
+
+Facts about Sammy's experience come from the PDF CV, mirrored in `src/data/experience.ts`. Don't add claims
+that aren't there.
 
 ## Stack
 
