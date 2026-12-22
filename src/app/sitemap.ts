@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { contact } from "@/data/contact"
 import { getAllPosts } from "@/lib/blog"
-import { fullstackProjects, governanceWork } from "@/data/portfolio"
+import { fullstackProjects } from "@/data/portfolio"
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const url = (path: string) => `${contact.site}${path}`
@@ -14,10 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: url("/blog"), lastModified: posts[0]?.date, priority: 0.7 },
         ...fullstackProjects.map((project) => ({
             url: url(`/portfolio/fullstack/${project.slug}`),
-            priority: 0.6,
-        })),
-        ...governanceWork.map((item) => ({
-            url: url(`/portfolio/governance/${item.slug}`),
             priority: 0.6,
         })),
         ...posts.map((post) => ({

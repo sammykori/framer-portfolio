@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 import { motion } from "motion/react"
 import { staggerParent, staggerChildFadeUp } from "@/motion"
 
@@ -50,12 +51,12 @@ function PortfolioHero() {
                 >
                     FULL STACK PROJECTS
                 </a>
-                <a
-                    href="#governance"
+                <Link
+                    href="/cv"
                     className="border border-black px-6 py-3 hover:bg-black hover:text-orange-100 transition-colors"
                 >
-                    AI GOVERNANCE WORK
-                </a>
+                    VIEW CV
+                </Link>
             </motion.div>
             <motion.ul
                 variants={staggerParent}
