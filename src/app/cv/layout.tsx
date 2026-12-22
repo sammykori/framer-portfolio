@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
     title: { absolute: "CV | Sammy Kori", template: "%s | Sammy Kori" },
     description:
-        "CV of Sammy Kori, full stack developer in London: experience, skills and education.",
+        "CV of Sammy Kori, senior full stack and product engineer in London: experience, skills and education.",
 }
 
 export default function DashboardLayout({

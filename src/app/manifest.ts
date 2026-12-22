@@ -4,8 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
     return {
         name: "Sammy Kori",
         short_name: "Sammy Kori",
-        description:
-            "Full stack developer and AI governance practitioner in London",
+        description: "Senior full stack and product engineer in London",
         start_url: "/",
         display: "standalone",
         background_color: "#ffedd4",

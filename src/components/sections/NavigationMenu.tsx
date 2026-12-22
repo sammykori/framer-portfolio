@@ -142,10 +142,7 @@ function NavigationMenu() {
                             )
                         })}
                         <motion.li variants={staggerChildX}>
-                            <a
-                                href={`mailto:${contact.email}`}
-                                onClick={close}
-                            >
+                            <a href={`mailto:${contact.email}`} onClick={close}>
                                 CONTACT
                             </a>
                         </motion.li>

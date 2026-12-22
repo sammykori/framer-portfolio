@@ -20,12 +20,12 @@ const nixie = Nixie_One({
 })
 
 const description =
-    "Sammy Kori is a London-based full stack developer building secure, AI-powered products in TypeScript, React and Node.js, and helping organisations govern AI so it's fair, transparent and accountable."
+    "Sammy Kori is a senior full stack and product engineer in London who turns messy problems into secure web and mobile products in TypeScript, React and Node.js, with a growing focus on AI and AI governance."
 
 export const metadata: Metadata = {
     metadataBase: new URL(contact.site),
     title: {
-        default: "Sammy Kori | Full Stack Developer & AI Governance, London",
+        default: "Sammy Kori | Senior Full Stack & Product Engineer, London",
         template: "%s | Sammy Kori",
     },
     description,

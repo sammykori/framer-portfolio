@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og"
 
 // Default social preview (LinkedIn, Slack, X). Pages with their own image,
 // like blog posts, override it.
-export const alt = "Sammy Kori: full stack developer and AI governance, London"
+export const alt = "Sammy Kori: senior full stack and product engineer, London"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -26,11 +26,11 @@ export default function OpengraphImage() {
             <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ fontSize: 96, fontWeight: 700 }}>Sammy Kori</div>
                 <div style={{ fontSize: 44, marginTop: 16 }}>
-                    Full stack developer &amp; AI governance
+                    Senior full stack &amp; product engineer
                 </div>
                 <div style={{ fontSize: 32, marginTop: 24, color: "#57534e" }}>
-                    Building secure, AI-powered products, and the governance
-                    that keeps them fair and accountable.
+                    Turning messy problems into secure products people use, with
+                    AI that&apos;s safe and accountable.
                 </div>
             </div>
             <div style={{ display: "flex", fontSize: 28, color: "#57534e" }}>

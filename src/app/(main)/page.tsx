@@ -108,8 +108,7 @@ export default function Home() {
                 className="relative h-[300vh] bg-orange-100 font-nixie"
             >
                 <h1 className="sr-only">
-                    Sammy Kori, full stack developer and AI governance
-                    practitioner in London
+                    Sammy Kori, senior full stack and product engineer in London
                 </h1>
                 <motion.section
                     ref={trackRef}
@@ -159,7 +158,7 @@ export default function Home() {
                                     textOpacity={text2p2Opacity}
                                     textRotate={text2p2Rotate}
                                 >
-                                    A full stack developer
+                                    a senior full stack
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -176,7 +175,7 @@ export default function Home() {
                                     textOpacity={text3p2Opacity}
                                     textRotate={text3p2Rotate}
                                 >
-                                    and responsible
+                                    &amp; product engineer
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -193,7 +192,7 @@ export default function Home() {
                                     textOpacity={text4p2Opacity}
                                     textRotate={text4p2Rotate}
                                 >
-                                    AI advocate.
+                                    in London.
                                 </FlippingText>
                             </motion.li>
                         </motion.ul>
@@ -242,7 +241,7 @@ export default function Home() {
                                     textOpacity={text1d1Opacity}
                                     textRotate={text1d1Rotate}
                                 >
-                                    I help organisations
+                                    I turn messy problems
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text1d2Opacity}
@@ -260,7 +259,7 @@ export default function Home() {
                                     textOpacity={text2d1Opacity}
                                     textRotate={text2d1Rotate}
                                 >
-                                    govern AI so
+                                    into products people
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text2d2Opacity}
@@ -277,7 +276,7 @@ export default function Home() {
                                     textOpacity={text3d1Opacity}
                                     textRotate={text3d1Rotate}
                                 >
-                                    it&apos;s fair, transparent
+                                    use, with AI that&apos;s
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text3d2Opacity}
@@ -298,7 +297,7 @@ export default function Home() {
                                     textOpacity={text4d1Opacity}
                                     textRotate={text4d1Rotate}
                                 >
-                                    and accountable.
+                                    safe and accountable.
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text4d2Opacity}
@@ -339,8 +338,9 @@ export default function Home() {
                                 >
                                     Earthstorm Media
                                 </a>
-                                , building digital solutions that help UK
-                                businesses grow.
+                                , where I lead a small dev team building Shopify
+                                storefronts, CMS features and media tools for UK
+                                businesses.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -352,7 +352,8 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By night, I&apos;m building{" "}
+                                By night, I run my product studio, Webbed
+                                Global, where I&apos;m building{" "}
                                 <a
                                     href="https://borderless.app"
                                     target="_blank"
@@ -361,9 +362,8 @@ export default function Home() {
                                 >
                                     Borderless
                                 </a>
-                                , an immigration guidance app that helps
-                                newcomers find clear information and feel at
-                                home faster.
+                                , an AI-powered immigration guidance app, and
+                                Loranj, a promotions engine for UK brands.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -382,9 +382,9 @@ export default function Home() {
                                 >
                                     write
                                 </Link>{" "}
-                                about how AI governance and responsible AI are
-                                changing around the world, plus the tools and
-                                skills I pick up along the way.
+                                about building products, the tools I pick up
+                                along the way, and how AI governance is changing
+                                what responsible engineering looks like.
                             </motion.p>
                         </motion.li>
                         <motion.li
