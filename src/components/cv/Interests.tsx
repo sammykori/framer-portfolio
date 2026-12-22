@@ -7,19 +7,23 @@ function Interests() {
             <div className="flex flex-col gap-10">
                 <div className="flex-col flex gap-4">
                     <div className="text-xl md:text-2xl">
-                        <h1 className="mt-4">
-                            Aside solving complex problems through code, I have
-                            a passion for creating{" "}
+                        <p className="mt-4">
+                            Outside client work I follow{" "}
+                            <span className="font-bold">
+                                AI governance and responsible AI
+                            </span>{" "}
+                            closely and write about it on my blog. I also have a
+                            passion for creating{" "}
                             <span className="font-bold">video content</span>,{" "}
-                            <span className="font-bold">photography</span>
-                            and exploring the{" "}
+                            <span className="font-bold">photography</span> and
+                            exploring the{" "}
                             <span className="font-bold">great outdoors</span>.
                             My athletic pursuits include playing{" "}
                             <span className="font-bold">5-a-side football</span>{" "}
                             and <span className="font-bold">8 ball pool</span>.
                             These interests not only provide a creative outlet
                             but also inspire my work as a developer.
-                        </h1>
+                        </p>
                     </div>
                 </div>
             </div>
