@@ -12,7 +12,7 @@ function FlippingText({
     textRotate,
 }: FlippingTextProps) {
     return (
-        <motion.h1
+        <motion.span
             style={{
                 opacity: textOpacity,
                 rotateX: textRotate,
@@ -21,7 +21,7 @@ function FlippingText({
             className="absolute block whitespace-nowrap"
         >
             {children}
-        </motion.h1>
+        </motion.span>
     )
 }
 

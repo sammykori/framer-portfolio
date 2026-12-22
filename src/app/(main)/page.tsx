@@ -10,7 +10,8 @@ import { staggerParent, staggerChildX, slideUp } from "@/motion"
 import { useEffect, useRef } from "react"
 import FlippingText from "@/components/home/FlippingText"
 import Image from "next/image"
-import Link from "next/dist/client/link"
+import Link from "next/link"
+import { contact } from "@/data/contact"
 
 export default function Home() {
     const containerRef = useRef(null)
@@ -104,6 +105,10 @@ export default function Home() {
                 ref={containerRef}
                 className="relative h-[300vh] bg-orange-100 font-nixie"
             >
+                <h1 className="sr-only">
+                    Sammy Kori, full stack developer and AI governance
+                    practitioner in London
+                </h1>
                 <motion.section
                     ref={trackRef}
                     style={{ x: contentX }}
@@ -196,7 +201,7 @@ export default function Home() {
                             animate="visible"
                             className="self-end absolute bottom-10 right-10"
                         >
-                            <motion.h1
+                            <motion.p
                                 style={{
                                     opacity: text5p1Opacity,
                                     rotateX: text5p1Rotate,
@@ -205,13 +210,13 @@ export default function Home() {
                                 className="text-2xl md:text-4xl whitespace-nowrap"
                             >
                                 - LEONARDO DA VINCI
-                            </motion.h1>
+                            </motion.p>
                         </motion.div>
                     </div>
                     <motion.div className="relative h-full w-screen md:w-[80vw] shrink-0">
                         <Image
                             src="/img/main_img.png"
-                            alt="Hero Image"
+                            alt="Portrait of Sammy Kori"
                             fill
                             style={{
                                 objectFit: "contain",
@@ -276,13 +281,7 @@ export default function Home() {
                                     textOpacity={text3d2Opacity}
                                     textRotate={text3d2Rotate}
                                 >
-                                    <a
-                                        href="bg-linear-to-r from-indigo-500 from-10% via-sky-500 via-30%"
-                                        target="_blank"
-                                        className="underline underline-offset-6"
-                                    >
-                                        football
-                                    </a>{" "}
+                                    football{" "}
                                     <span className="inline-block cursor-pointer hover:animate-bounce">
                                         ⚽️
                                     </span>{" "}
@@ -390,14 +389,13 @@ export default function Home() {
                             variants={staggerChildX}
                             className="relative flex flex-col gap-2 justify-end"
                         >
-                            <motion.h1
+                            <motion.h2
                                 style={{
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                {" "}
-                                Lets Connect
-                            </motion.h1>
+                                Let&apos;s connect
+                            </motion.h2>
 
                             <motion.p
                                 style={{
@@ -407,7 +405,7 @@ export default function Home() {
                                 Let&apos;s build something thoughtful together.
                                 Find me on{" "}
                                 <a
-                                    href="https://www.linkedin.com/in/samuelkori/"
+                                    href={contact.linkedin}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline underline-offset-4"
@@ -416,7 +414,7 @@ export default function Home() {
                                 </a>
                                 , see what I&apos;m shipping on{" "}
                                 <a
-                                    href="https://github.com/sammykori"
+                                    href={contact.github}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline underline-offset-4"
@@ -425,7 +423,7 @@ export default function Home() {
                                 </a>
                                 , or just{" "}
                                 <a
-                                    href="mailto:your.email@example.com"
+                                    href={`mailto:${contact.email}`}
                                     className="underline underline-offset-4"
                                 >
                                     say hello
