@@ -1,9 +1,13 @@
 "use client"
 import { motion } from "motion/react"
-import Image from "next/image"
 import Link from "next/link"
 import { staggerChildFadeUp } from "@/motion"
-import { formatDate, type FullstackProject } from "@/data/portfolio"
+import {
+    formatDate,
+    thumbnailOf,
+    type FullstackProject,
+} from "@/data/portfolio"
+import ProjectMediaView from "./ProjectMediaView"
 import Tag from "./Tag"
 
 type ProjectCardProps = {
@@ -11,6 +15,10 @@ type ProjectCardProps = {
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
+    const thumbnail = thumbnailOf(project)
+    const card = thumbnail
+        ? { type: "image" as const, src: thumbnail, alt: project.name }
+        : undefined
     return (
         <motion.li variants={staggerChildFadeUp} className="w-full">
             <Link
@@ -23,12 +31,11 @@ function ProjectCard({ project }: ProjectCardProps) {
                     className="w-full aspect-[3/2] border border-orange-600 p-2"
                 >
                     <div className="w-full h-full bg-orange-200 relative overflow-hidden">
-                        <Image
-                            src={project.image}
-                            alt={project.name}
-                            fill
+                        <ProjectMediaView
+                            media={card}
+                            fallbackTitle={project.name}
                             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="group-hover:scale-105 transition-transform duration-500"
                         />
                     </div>
                 </motion.div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import DetailView from "@/components/portfolio/DetailView"
+import ProjectMediaView from "@/components/portfolio/ProjectMediaView"
 import {
     formatDate,
     fullstackProjects,
@@ -25,10 +25,19 @@ export default async function FullstackDetailPage({ params }: Props) {
     const project = getFullstackProject((await params).slug)
     if (!project) notFound()
 
+    // Screenshots and recordings first; older projects only have a card image
+    const gallery = project.media?.length
+        ? project.media
+        : project.image
+          ? [{ type: "image" as const, src: project.image, alt: project.name }]
+          : []
+
     return (
         <main className="flex-1 w-full bg-orange-100 font-nixie px-4 md:px-20 pb-20">
             <DetailView
-                eyebrow="FULL STACK PROJECT"
+                eyebrow={
+                    project.featured ? "FEATURED PROJECT" : "FULL STACK PROJECT"
+                }
                 title={project.name}
                 summary={project.summary}
                 meta={[
@@ -37,17 +46,25 @@ export default async function FullstackDetailPage({ params }: Props) {
                     { label: "DATE", value: formatDate(project.date) },
                 ]}
                 media={
-                    <div className="w-full aspect-[3/2] border border-orange-600 p-2">
-                        <div className="w-full h-full bg-orange-200 relative">
-                            <Image
-                                src={project.image}
-                                alt={project.name}
-                                fill
-                                priority
-                                sizes="(min-width: 896px) 896px, 100vw"
-                                className="object-cover"
-                            />
-                        </div>
+                    <div className="flex flex-col gap-4">
+                        {(gallery.length ? gallery : [undefined]).map(
+                            (item, index) => (
+                                <div
+                                    key={item?.src ?? "fallback"}
+                                    className="w-full aspect-video border border-orange-600 p-2"
+                                >
+                                    <div className="w-full h-full bg-orange-200 relative overflow-hidden">
+                                        <ProjectMediaView
+                                            media={item}
+                                            fallbackTitle={project.name}
+                                            fallbackSubtitle={project.tagline}
+                                            sizes="(min-width: 896px) 896px, 100vw"
+                                            priority={index === 0}
+                                        />
+                                    </div>
+                                </div>
+                            )
+                        )}
                     </div>
                 }
                 tags={project.tools.map((label) => ({ label }))}

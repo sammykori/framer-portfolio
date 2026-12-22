@@ -1,7 +1,8 @@
 import PortfolioHero from "@/components/portfolio/PortfolioHero"
 import SectionHeading from "@/components/portfolio/SectionHeading"
 import ProjectGrid from "@/components/portfolio/ProjectGrid"
-import { fullstackProjects } from "@/data/portfolio"
+import FeaturedProject from "@/components/portfolio/FeaturedProject"
+import { featuredProject, otherProjects } from "@/data/portfolio"
 
 export default function PortfolioPage() {
     return (
@@ -14,7 +15,12 @@ export default function PortfolioPage() {
                     title="Building products end to end"
                     description="Products I've designed, built and shipped end to end across startups, agencies and my own studio."
                 />
-                <ProjectGrid projects={fullstackProjects} />
+                <div className="flex flex-col gap-16 md:gap-24">
+                    {featuredProject && (
+                        <FeaturedProject project={featuredProject} />
+                    )}
+                    <ProjectGrid projects={otherProjects} />
+                </div>
             </section>
         </main>
     )

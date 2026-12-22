@@ -1,6 +1,53 @@
 {
     "fullstack": [
         {
+            "slug": "loranj",
+            "name": "Loranj",
+            "company": "Webbed Global",
+            "role": "Founder & CTO",
+            "date": "2026",
+            "featured": true,
+            "tagline": "The promotions engine for UK agencies.",
+            "tools": [
+                "Next.js",
+                "TypeScript",
+                "Tailwind CSS",
+                "PostgreSQL",
+                "Drizzle ORM",
+                "Cloudflare Turnstile",
+                "Public API & SDK",
+                "Signed webhooks"
+            ],
+            "summary": "The engine behind on-pack and online promotions: unique codes, prize draws and instant wins, on branded microsites or headless through an API.",
+            "overview": "Promo agencies kept rebuilding the same hard parts for every campaign: codes that can't be reused, draws that have to stand up to scrutiny, and fraud. I built Loranj so they only have to be solved once. Agencies run white-labelled campaigns on a hosted microsite, or go headless with a public API, a TypeScript SDK and signed webhooks, while brands and agencies watch entries come in on a live dashboard.",
+            "highlights": [
+                "Idempotent, race-safe redemption: each code is redeemed and saved in one database step, so retries and duplicate submissions never double-count, even under concurrent load",
+                "Provably fair draws: a random seed is committed before each draw and revealed after, with winners picked on the server",
+                "Hash-chained, append-only audit log of every entry, draw, export and change, so editing history breaks the chain",
+                "Headless delivery through a public API, a TypeScript SDK (@loranj/sdk) and signed webhooks, alongside a hosted microsite template",
+                "Fraud defences on public endpoints: Cloudflare Turnstile bot checks, rate limits, allowed domains, duplicate checks and code-guessing lockouts",
+                "UK-hosted personal data, encrypted at rest and separated by agency at the database level, with consent wording and time stored for every opt-in"
+            ],
+            "link": "https://loranj.com",
+            "media": []
+        },
+        {
+            "slug": "webbed-global",
+            "name": "Webbed Global website",
+            "company": "Webbed Global",
+            "role": "Founder & CTO",
+            "date": "2026",
+            "tools": [],
+            "summary": "The website for my AI-enabled software studio in Bournemouth, building software for businesses across the UK.",
+            "overview": "Webbed Global is my product studio: bespoke internal tools, websites and products, designed and shipped with AI in the loop, plus training for teams who want to build their own. The site presents the studio's services and process, and is home to its own products, Loranj and Borderless.",
+            "highlights": [
+                "Service pages for internal tools, web design and build, AI and automation, developer training, and post-launch support",
+                "Product pages for Loranj and Borderless that link out to each product",
+                "A clear four-step process (discover, design, build, launch and look after) leading to a free 30-minute consultation"
+            ],
+            "link": "https://webbedglobal.co.uk"
+        },
+        {
             "slug": "liga",
             "name": "Liga",
             "company": "Webbed Global",
