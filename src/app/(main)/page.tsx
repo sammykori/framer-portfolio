@@ -113,18 +113,18 @@ export default function Home() {
                 <motion.section
                     ref={trackRef}
                     style={{ x: contentX }}
-                    className="sticky top-28 h-[calc(100svh-112px)] w-max flex px-4 md:px-20"
+                    className="sticky top-28 h-[calc(100svh-112px)] w-max flex px-(--pad) [--pad:1rem] [--text:80vw] [--photo:100vw] md:[--pad:5rem] md:[--text:60vw] md:[--photo:calc(80vw_-_10rem)]"
                 >
-                    <div className="w-[80vw] md:w-[60vw] shrink-0 flex flex-col justify-between items-start relative">
+                    <div className="w-(--text) shrink-0 flex flex-col justify-start xl:justify-between items-start relative z-10">
                         <motion.ul
                             variants={staggerParent}
                             initial="hidden"
                             animate="visible"
-                            className="text-4xl md:text-8xl 2xl:text-9xl leading-10 md:leading-30 2xl:leading-40"
+                            className="text-[calc(var(--text)/12.5)] leading-[1.2] xl:text-8xl xl:leading-30 2xl:text-9xl 2xl:leading-40"
                         >
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative"
+                                className="h-[1.8em] xl:h-40 relative"
                             >
                                 <FlippingText
                                     textOpacity={text1p1Opacity}
@@ -146,7 +146,7 @@ export default function Home() {
 
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative"
+                                className="h-[1.8em] xl:h-40 relative"
                             >
                                 <FlippingText
                                     textOpacity={text2p1Opacity}
@@ -163,7 +163,7 @@ export default function Home() {
                             </motion.li>
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative"
+                                className="h-[1.8em] xl:h-40 relative"
                             >
                                 <FlippingText
                                     textOpacity={text3p1Opacity}
@@ -180,7 +180,7 @@ export default function Home() {
                             </motion.li>
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative"
+                                className="h-[1.8em] xl:h-40 relative"
                             >
                                 <FlippingText
                                     textOpacity={text4p1Opacity}
@@ -200,7 +200,7 @@ export default function Home() {
                             variants={slideUp}
                             initial="hidden"
                             animate="visible"
-                            className="self-end absolute bottom-10 right-10"
+                            className="self-end mt-[1em] xl:mt-0 xl:absolute xl:bottom-10 xl:right-10"
                         >
                             <motion.p
                                 style={{
@@ -208,24 +208,31 @@ export default function Home() {
                                     rotateX: reduceMotion ? 0 : text5p1Rotate,
                                     transformOrigin: "top",
                                 }}
-                                className="text-2xl md:text-4xl whitespace-nowrap"
+                                className="text-base md:text-2xl xl:text-4xl whitespace-nowrap"
                             >
                                 - LEONARDO DA VINCI
                             </motion.p>
                         </motion.div>
                     </div>
                     {/*
-                      Track = padding + text + image + text + padding. For the
-                      face to be cut exactly in half at both ends of the scroll,
-                      the image's centre must sit at 100vw and the track must be
-                      200vw wide. With md:px-20 (5rem each side) and 60vw text
-                      panels, that leaves calc(80vw - 10rem) for the image.
+                      Half the face shows at each end of the scroll when the
+                      photo's centre sits at 100vw and the track is 200vw wide.
+                      Track = pad + text + photo + text + pad, so the photo's
+                      side margins are 100vw - pad - text - photo/2 (negative
+                      where the photo overlaps the text panels). --pad, --text
+                      and --photo are set per breakpoint on the track above.
                     */}
-                    <motion.div className="relative h-full w-screen md:w-[calc(80vw-10rem)] shrink-0">
+                    <motion.div className="relative h-full w-(--photo) mx-[calc(100vw_-_var(--pad)_-_var(--text)_-_var(--photo)_/_2)] shrink-0">
                         <Image
                             src="/img/main_img.png"
                             alt="Portrait of Sammy Kori"
                             fill
+                            // The hero's main image: preload it at high priority.
+                            // Lazy loading misses it at some widths because the
+                            // track is translated sideways.
+                            preload
+                            fetchPriority="high"
+                            sizes="(min-width: 768px) 80vw, 100vw"
                             style={{
                                 objectFit: "contain",
                                 objectPosition: "bottom",
@@ -233,16 +240,16 @@ export default function Home() {
                             className="object-contain"
                         />
                     </motion.div>
-                    <div className="w-[80vw] md:w-[60vw] shrink-0 flex flex-col justify-start items-start">
+                    <div className="w-(--text) shrink-0 flex flex-col justify-start items-start relative z-10">
                         <motion.ul
                             variants={staggerParent}
                             initial="hidden"
                             animate="visible"
-                            className="w-full flex flex-col text-4xl md:text-8xl 2xl:text-9xl leading-10 md:leading-30 2xl:leading-40"
+                            className="w-full flex flex-col text-[calc(var(--text)/12.5)] leading-[1.2] xl:text-8xl xl:leading-30 2xl:text-9xl 2xl:leading-40"
                         >
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative flex justify-end"
+                                className="h-[1.8em] xl:h-40 relative flex justify-end"
                             >
                                 <FlippingText
                                     textOpacity={text1d1Opacity}
@@ -260,7 +267,7 @@ export default function Home() {
 
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative flex justify-end"
+                                className="h-[1.8em] xl:h-40 relative flex justify-end"
                             >
                                 <FlippingText
                                     textOpacity={text2d1Opacity}
@@ -272,12 +279,12 @@ export default function Home() {
                                     textOpacity={text2d2Opacity}
                                     textRotate={text2d2Rotate}
                                 >
-                                    I play 5-A-SIDE
+                                    I play 7-A-SIDE
                                 </FlippingText>
                             </motion.li>
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative flex justify-end"
+                                className="h-[1.8em] xl:h-40 relative flex justify-end"
                             >
                                 <FlippingText
                                     textOpacity={text3d1Opacity}
@@ -298,7 +305,7 @@ export default function Home() {
                             </motion.li>
                             <motion.li
                                 variants={staggerChildX}
-                                className="h-20 md:h-40 relative flex justify-end"
+                                className="h-[1.8em] xl:h-40 relative flex justify-end"
                             >
                                 <FlippingText
                                     textOpacity={text4d1Opacity}
