@@ -11,7 +11,8 @@ featured block on /portfolio; all items appear in the gallery on /portfolio/full
 ]
 ```
 
-- Recordings: MP4 or MOV with H.264 (macOS screen recordings are H.264 by default).
+- Recordings: MP4 (H.264). Compress screen recordings first, e.g.
+  `ffmpeg -i in.mov -vf "scale='min(1280,iw)':-2,fps=30" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -an out.mp4`
   - Demos: shown with play controls and only downloaded when played, so length is fine.
   - Add `"playbackRate": 2` to play a recording at double speed (1.5 also works well).
   - Short clips: add `"loop": true` to autoplay muted on a loop like a GIF. Keep these under ~10 s and ~5 MB.

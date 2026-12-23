@@ -32,7 +32,7 @@
             "media": [
                 {
                     "type": "video",
-                    "src": "/img/portfolio/loranj/loranj-demo.mov",
+                    "src": "/img/portfolio/loranj/loranj-demo.mp4",
                     "alt": "Screen recording walking through the Loranj platform",
                     "playbackRate": 2,
                     "loop": true
@@ -57,7 +57,7 @@
             "media": [
                 {
                     "type": "video",
-                    "src": "/img/portfolio/webbed-global/wg-website-clip.mov",
+                    "src": "/img/portfolio/webbed-global/wg-website-clip.mp4",
                     "alt": "Screen recording scrolling through the Webbed Global website",
                     "loop": true
                 }
@@ -154,7 +154,7 @@
             "media": [
                 {
                     "type": "video",
-                    "src": "/img/portfolio/borderless/website-clip.mov",
+                    "src": "/img/portfolio/borderless/website-clip.mp4",
                     "alt": "Screen recording of the Borderless website",
                     "loop": true
                 }
