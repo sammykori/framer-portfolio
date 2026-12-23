@@ -1,9 +1,10 @@
-import NavigationMenu from "@/components/sections/NavigationMenu"
-import type { Metadata } from "next"
+import NavigationMenu from '@/components/sections/NavigationMenu'
+import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: "Blog | Sammy Kori",
-    description: "Portfolio and CV of Sammy Kori",
+    title: { absolute: 'Blog | Sammy Kori', template: '%s | Sammy Kori' },
+    description:
+        'Sammy Kori writes about AI governance, responsible AI and building software.',
 }
 
 export default function DashboardLayout({

@@ -5,19 +5,33 @@ import { motion } from 'motion/react'
 import { Icon } from '@iconify/react'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { contact } from '@/data/contact'
 
-const Links = [
+// One list for desktop and mobile so they can't drift apart again
+const links = [
     { name: 'HOME', href: '/' },
     { name: 'PORTFOLIO', href: '/portfolio' },
+    { name: 'CV', href: '/cv' },
     { name: 'BLOG', href: '/blog' },
 ]
+
+const socials = [
+    { name: 'GitHub', href: contact.github, icon: 'mdi:github' },
+    { name: 'LinkedIn', href: contact.linkedin, icon: 'mdi:linkedin' },
+]
+
+const isActive = (pathname: string, href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
 
 function NavigationMenu() {
     const [isOpen, setIsOpen] = useState(false)
     const pathname = usePathname()
+    const close = () => setIsOpen(false)
+
     return (
         <>
             <motion.nav
+                aria-label="Main"
                 variants={slideDown}
                 initial="hidden"
                 animate="visible"
@@ -26,6 +40,7 @@ function NavigationMenu() {
                 <motion.div variants={fade} initial="hidden" animate="visible">
                     <Link
                         href="/"
+                        onClick={close}
                         className="text-lg md:text-2xl font-bold text-nowrap"
                     >
                         SAMMY KORI
@@ -35,55 +50,121 @@ function NavigationMenu() {
                     variants={fade}
                     initial="hidden"
                     animate="visible"
-                    className="sm:hidden"
+                    className="md:hidden"
+                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isOpen}
+                    aria-controls="mobile-menu"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <Icon
                         icon={isOpen ? 'mdi:close' : 'mdi:menu'}
                         className="text-3xl"
+                        aria-hidden
                     />
                 </motion.button>
                 <motion.ul
                     variants={staggerParent}
                     initial="hidden"
                     animate="visible"
-                    className="flex-row items-center gap-8 hidden sm:flex"
+                    className="flex-row items-center gap-6 lg:gap-8 text-xl lg:text-2xl hidden md:flex"
                 >
-                    {Links.map((link) => (
-                        <motion.li key={link.name} variants={staggerChildX}>
-                            <Link
-                                href={link.href}
-                                className={
-                                    pathname === link.href
-                                        ? 'text-orange-600'
-                                        : ''
-                                }
+                    {links.map((link) => {
+                        const active = isActive(pathname, link.href)
+                        return (
+                            <motion.li key={link.name} variants={staggerChildX}>
+                                <Link
+                                    href={link.href}
+                                    aria-current={active ? 'page' : undefined}
+                                    className={active ? 'text-orange-700' : ''}
+                                >
+                                    {link.name}
+                                </Link>
+                            </motion.li>
+                        )
+                    })}
+                    {socials.map((social) => (
+                        <motion.li key={social.name} variants={staggerChildX}>
+                            <a
+                                href={social.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${social.name} (opens in a new tab)`}
                             >
-                                {link.name}
-                            </Link>
+                                <Icon
+                                    icon={social.icon}
+                                    className="size-6"
+                                    aria-hidden
+                                />
+                            </a>
                         </motion.li>
                     ))}
+                    <motion.li variants={staggerChildX}>
+                        <a
+                            href={`mailto:${contact.email}`}
+                            className="border border-orange-700 px-4 py-1 text-orange-700 hover:bg-orange-700 hover:text-orange-50 transition-colors"
+                        >
+                            CONTACT
+                        </a>
+                    </motion.li>
                 </motion.ul>
             </motion.nav>
             {isOpen && (
-                <motion.div className="inset-0 absolute top-20 w-full bg-white h-screen flex z-50 px-4">
+                <motion.div
+                    id="mobile-menu"
+                    className="inset-0 absolute top-20 w-full bg-white h-screen flex z-50 px-4 md:hidden"
+                >
                     <motion.ul
                         variants={staggerParent}
                         initial="hidden"
                         animate="visible"
                         className="flex-col items-start gap-8 flex justify-start text-black text-2xl font-nixie my-10"
                     >
+                        {links.map((link) => {
+                            const active = isActive(pathname, link.href)
+                            return (
+                                <motion.li
+                                    key={link.name}
+                                    variants={staggerChildX}
+                                >
+                                    <Link
+                                        href={link.href}
+                                        onClick={close}
+                                        aria-current={
+                                            active ? 'page' : undefined
+                                        }
+                                        className={
+                                            active ? 'text-orange-700' : ''
+                                        }
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </motion.li>
+                            )
+                        })}
                         <motion.li variants={staggerChildX}>
-                            <Link href="/">HOME</Link>
+                            <a href={`mailto:${contact.email}`} onClick={close}>
+                                CONTACT
+                            </a>
                         </motion.li>
-                        <motion.li variants={staggerChildX}>
-                            <Link href="/portfolio">PORTFOLIO</Link>
-                        </motion.li>
-                        <motion.li variants={staggerChildX}>
-                            <Link href="/cv">CV</Link>
-                        </motion.li>
-                        <motion.li variants={staggerChildX}>
-                            <Link href="/blog">BLOG</Link>
+                        <motion.li
+                            variants={staggerChildX}
+                            className="flex gap-6"
+                        >
+                            {socials.map((social) => (
+                                <a
+                                    key={social.name}
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${social.name} (opens in a new tab)`}
+                                >
+                                    <Icon
+                                        icon={social.icon}
+                                        className="size-8"
+                                        aria-hidden
+                                    />
+                                </a>
+                            ))}
                         </motion.li>
                     </motion.ul>
                 </motion.div>

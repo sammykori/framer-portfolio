@@ -1,9 +1,9 @@
-import NavigationMenu from "@/components/sections/NavigationMenu"
-import type { Metadata } from "next"
+import NavigationMenu from '@/components/sections/NavigationMenu'
+import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: "Portfolio | Sammy Kori",
-    description: "Full stack development and AI governance work by Sammy Kori",
+    title: { absolute: 'Portfolio | Sammy Kori', template: '%s | Sammy Kori' },
+    description: 'Full stack and product engineering work by Sammy Kori',
 }
 
 export default function PortfolioLayout({

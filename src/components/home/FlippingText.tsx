@@ -1,4 +1,4 @@
-import { motion, type MotionValue } from "motion/react"
+import { motion, useReducedMotion, type MotionValue } from "motion/react"
 
 type FlippingTextProps = {
     children: React.ReactNode
@@ -11,17 +11,20 @@ function FlippingText({
     textOpacity,
     textRotate,
 }: FlippingTextProps) {
+    // Scroll-driven style values aren't covered by MotionConfig, so with
+    // reduced motion the 3D flip becomes a plain crossfade.
+    const reduceMotion = useReducedMotion()
     return (
-        <motion.h1
+        <motion.span
             style={{
                 opacity: textOpacity,
-                rotateX: textRotate,
+                rotateX: reduceMotion ? 0 : textRotate,
                 transformOrigin: "top",
             }}
             className="absolute block whitespace-nowrap"
         >
             {children}
-        </motion.h1>
+        </motion.span>
     )
 }
 

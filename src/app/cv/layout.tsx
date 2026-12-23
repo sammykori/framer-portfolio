@@ -2,8 +2,9 @@ import NavigationMenu from "@/components/sections/NavigationMenu"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-    title: "CV | Sammy Kori",
-    description: "Portfolio and CV of Sammy Kori",
+    title: { absolute: "CV | Sammy Kori", template: "%s | Sammy Kori" },
+    description:
+        "CV of Sammy Kori, senior full stack and product engineer in London: experience, skills and education.",
 }
 
 export default function DashboardLayout({

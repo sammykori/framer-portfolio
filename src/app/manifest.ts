@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next"
+
+export default function manifest(): MetadataRoute.Manifest {
+    return {
+        name: "Sammy Kori",
+        short_name: "Sammy Kori",
+        description: "Senior full stack and product engineer in London",
+        start_url: "/",
+        display: "standalone",
+        background_color: "#ffedd4",
+        theme_color: "#ffedd4",
+        icons: [
+            {
+                src: "/android-chrome-192x192.png",
+                sizes: "192x192",
+                type: "image/png",
+            },
+            {
+                src: "/android-chrome-512x512.png",
+                sizes: "512x512",
+                type: "image/png",
+            },
+        ],
+    }
+}

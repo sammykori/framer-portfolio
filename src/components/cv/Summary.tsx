@@ -5,42 +5,36 @@ function Summary() {
                 SUMMARY
             </h2>
 
-            <div className="text-xl md:text-2xl flex flex-col gap-6 text-justify mt-4">
+            <div className="text-xl md:text-2xl flex flex-col gap-6 mt-4">
                 <p>
-                    A Frontend Engineer with a{" "}
-                    <span className="font-bold">&quot;product-owner&quot;</span>{" "}
-                    mindset, shaped by over five years of experience across the
-                    full development stack. I specialize in architecting
-                    high-performance{" "}
-                    <span className="font-bold">web and mobile ecosystems</span>{" "}
-                    that bridge the gap between complex backend logic and
-                    intuitive, immersive user experiences.
-                </p>
-                <p>
-                    My technical foundation is built on{" "}
-                    <span className="font-bold">TypeScript</span> and modern
-                    frameworks like <span className="font-bold">Next.js</span>{" "}
-                    and <span className="font-bold">React</span>, but I
-                    differentiate myself through creative engineering using
-                    tools like Three.js to build interactive 3D environments and
-                    Tailwind to build scalable design systems.
-                </p>
-
-                <p>
-                    My approach is defined by technical versatility:{" "}
+                    I&apos;m a{" "}
                     <span className="font-bold">
-                        I don’t just write code; I design systems.
+                        senior full stack and product engineer
                     </span>{" "}
-                    From wireframing high-fidelity prototypes in{" "}
-                    <span className="font-bold">Figma</span> to orchestrating
-                    containerized deployments and{" "}
-                    <span className="font-bold">CI/CD pipelines</span>, I ensure
-                    every application is secure, performant, and maintainable. I
-                    thrive in Agile environments where I can mentor
-                    cross-functional teams, leverage{" "}
-                    <span className="font-bold">AI-assisted tooling</span> to
-                    accelerate delivery, and translate high-level business goals
-                    into robust technical reality.
+                    and a builder at heart. I&apos;m happiest taking a messy
+                    problem and turning it into a product people use, and
+                    I&apos;ve done that in startups, agencies and my own company
+                    across Ghana and the UK.
+                </p>
+                <p>
+                    Over five years I&apos;ve shipped secure web and mobile
+                    platforms in <span className="font-bold">TypeScript</span>,{" "}
+                    <span className="font-bold">React</span> and{" "}
+                    <span className="font-bold">Node.js</span>, from race-safe
+                    promotion engines to a CMS behind 20+ client sites. I lead
+                    development teams, set technical standards and work closely
+                    with stakeholders to decide what&apos;s worth building, not
+                    just how to build it.
+                </p>
+                <p>
+                    Lately I&apos;ve been focused on AI: building assistants on{" "}
+                    <span className="font-bold">Amazon Bedrock</span> with RAG
+                    and guardrails, and following{" "}
+                    <span className="font-bold">AI governance</span> closely,
+                    because shipping AI responsibly is becoming part of the
+                    engineering job. I bring a security-first mindset from my
+                    MSc in Cyber Security and First-Class BSc in Computer
+                    Science.
                 </p>
             </div>
         </section>

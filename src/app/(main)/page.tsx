@@ -1,22 +1,25 @@
-"use client"
+'use client'
 import {
     motion,
     transform,
+    useReducedMotion,
     useMotionValue,
     useScroll,
     useTransform,
-} from "motion/react"
-import { staggerParent, staggerChildX, slideUp } from "@/motion"
-import { useEffect, useRef } from "react"
-import FlippingText from "@/components/home/FlippingText"
-import Image from "next/image"
-import Link from "next/dist/client/link"
+} from 'motion/react'
+import { staggerParent, staggerChildX, slideUp } from '@/motion'
+import { useEffect, useRef } from 'react'
+import FlippingText from '@/components/home/FlippingText'
+import Image from 'next/image'
+import Link from 'next/link'
+import { contact } from '@/data/contact'
 
 export default function Home() {
+    const reduceMotion = useReducedMotion()
     const containerRef = useRef(null)
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start start", "end end"],
+        offset: ['start start', 'end end'],
     })
     const text1p1Opacity = useTransform(scrollYProgress, [0, 0.04], [1, 0])
     const text1p2Opacity = useTransform(scrollYProgress, [0, 0.04], [0, 1])
@@ -81,10 +84,10 @@ export default function Home() {
         measure()
         const observer = new ResizeObserver(measure)
         observer.observe(track)
-        window.addEventListener("resize", measure)
+        window.addEventListener('resize', measure)
         return () => {
             observer.disconnect()
-            window.removeEventListener("resize", measure)
+            window.removeEventListener('resize', measure)
         }
     }, [scrollDistance])
 
@@ -104,6 +107,9 @@ export default function Home() {
                 ref={containerRef}
                 className="relative h-[300vh] bg-orange-100 font-nixie"
             >
+                <h1 className="sr-only">
+                    Sammy Kori, senior full stack and product engineer in London
+                </h1>
                 <motion.section
                     ref={trackRef}
                     style={{ x: contentX }}
@@ -130,7 +136,7 @@ export default function Home() {
                                     textOpacity={text1p2Opacity}
                                     textRotate={text1p2Rotate}
                                 >
-                                    I&apos;m{" "}
+                                    I&apos;m{' '}
                                     <span className="text-orange-600">
                                         Sammy Kori
                                     </span>
@@ -152,7 +158,7 @@ export default function Home() {
                                     textOpacity={text2p2Opacity}
                                     textRotate={text2p2Rotate}
                                 >
-                                    A full stack developer
+                                    a senior full stack
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -169,7 +175,7 @@ export default function Home() {
                                     textOpacity={text3p2Opacity}
                                     textRotate={text3p2Rotate}
                                 >
-                                    and responsible
+                                    &amp; product engineer
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -186,7 +192,7 @@ export default function Home() {
                                     textOpacity={text4p2Opacity}
                                     textRotate={text4p2Rotate}
                                 >
-                                    AI advocate.
+                                    in London.
                                 </FlippingText>
                             </motion.li>
                         </motion.ul>
@@ -196,26 +202,26 @@ export default function Home() {
                             animate="visible"
                             className="self-end absolute bottom-10 right-10"
                         >
-                            <motion.h1
+                            <motion.p
                                 style={{
                                     opacity: text5p1Opacity,
-                                    rotateX: text5p1Rotate,
-                                    transformOrigin: "top",
+                                    rotateX: reduceMotion ? 0 : text5p1Rotate,
+                                    transformOrigin: 'top',
                                 }}
                                 className="text-2xl md:text-4xl whitespace-nowrap"
                             >
                                 - LEONARDO DA VINCI
-                            </motion.h1>
+                            </motion.p>
                         </motion.div>
                     </div>
                     <motion.div className="relative h-full w-screen md:w-[80vw] shrink-0">
                         <Image
                             src="/img/main_img.png"
-                            alt="Hero Image"
+                            alt="Portrait of Sammy Kori"
                             fill
                             style={{
-                                objectFit: "contain",
-                                objectPosition: "bottom",
+                                objectFit: 'contain',
+                                objectPosition: 'bottom',
                             }}
                             className="object-contain"
                         />
@@ -235,7 +241,7 @@ export default function Home() {
                                     textOpacity={text1d1Opacity}
                                     textRotate={text1d1Rotate}
                                 >
-                                    I help organisations
+                                    I turn messy problems
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text1d2Opacity}
@@ -253,7 +259,7 @@ export default function Home() {
                                     textOpacity={text2d1Opacity}
                                     textRotate={text2d1Rotate}
                                 >
-                                    govern AI so
+                                    into products people
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text2d2Opacity}
@@ -270,22 +276,16 @@ export default function Home() {
                                     textOpacity={text3d1Opacity}
                                     textRotate={text3d1Rotate}
                                 >
-                                    it&apos;s fair, transparent
+                                    use, with AI that&apos;s
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text3d2Opacity}
                                     textRotate={text3d2Rotate}
                                 >
-                                    <a
-                                        href="bg-linear-to-r from-indigo-500 from-10% via-sky-500 via-30%"
-                                        target="_blank"
-                                        className="underline underline-offset-6"
-                                    >
-                                        football
-                                    </a>{" "}
+                                    football{' '}
                                     <span className="inline-block cursor-pointer hover:animate-bounce">
                                         ⚽️
-                                    </span>{" "}
+                                    </span>{' '}
                                     and
                                 </FlippingText>
                             </motion.li>
@@ -297,13 +297,13 @@ export default function Home() {
                                     textOpacity={text4d1Opacity}
                                     textRotate={text4d1Rotate}
                                 >
-                                    and accountable.
+                                    safe and accountable.
                                 </FlippingText>
                                 <FlippingText
                                     textOpacity={text4d2Opacity}
                                     textRotate={text4d2Rotate}
                                 >
-                                    8 ball pool{" "}
+                                    8 ball pool{' '}
                                     <span className="inline-block cursor-pointer hover:animate-spin">
                                         🎱
                                     </span>
@@ -329,7 +329,7 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By day, I&apos;m at{" "}
+                                By day, I&apos;m at{' '}
                                 <a
                                     href="https://earthstormmedia.com"
                                     target="_blank"
@@ -338,8 +338,9 @@ export default function Home() {
                                 >
                                     Earthstorm Media
                                 </a>
-                                , building digital solutions that help UK
-                                businesses grow.
+                                , where I lead a small dev team building Shopify
+                                storefronts, CMS features and media tools for UK
+                                businesses.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -351,7 +352,8 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By night, I&apos;m building{" "}
+                                By night, I run my product studio, Webbed
+                                Global, where I&apos;m building{' '}
                                 <a
                                     href="https://borderless.app"
                                     target="_blank"
@@ -360,9 +362,8 @@ export default function Home() {
                                 >
                                     Borderless
                                 </a>
-                                , an immigration guidance app that helps
-                                newcomers find clear information and feel at
-                                home faster.
+                                , an AI-powered immigration guidance app, and
+                                Loranj, a promotions engine for UK brands.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -374,30 +375,29 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                In between, I{" "}
+                                In between, I{' '}
                                 <Link
                                     href="/blog"
                                     className="underline underline-offset-4"
                                 >
                                     write
-                                </Link>{" "}
-                                about how AI governance and responsible AI are
-                                changing around the world, plus the tools and
-                                skills I pick up along the way.
+                                </Link>{' '}
+                                about building products, the tools I pick up
+                                along the way, and how AI governance is changing
+                                what responsible engineering looks like.
                             </motion.p>
                         </motion.li>
                         <motion.li
                             variants={staggerChildX}
                             className="relative flex flex-col gap-2 justify-end"
                         >
-                            <motion.h1
+                            <motion.h2
                                 style={{
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                {" "}
-                                Lets Connect
-                            </motion.h1>
+                                Let&apos;s connect
+                            </motion.h2>
 
                             <motion.p
                                 style={{
@@ -405,31 +405,31 @@ export default function Home() {
                                 }}
                             >
                                 Let&apos;s build something thoughtful together.
-                                Find me on{" "}
+                                Find me on{' '}
                                 <a
-                                    href="https://www.linkedin.com/in/samuelkori/"
+                                    href={contact.linkedin}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline underline-offset-4"
                                 >
                                     LinkedIn
                                 </a>
-                                , see what I&apos;m shipping on{" "}
+                                , see what I&apos;m shipping on{' '}
                                 <a
-                                    href="https://github.com/sammykori"
+                                    href={contact.github}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline underline-offset-4"
                                 >
                                     GitHub
                                 </a>
-                                , or just{" "}
+                                , or just{' '}
                                 <a
-                                    href="mailto:your.email@example.com"
+                                    href={`mailto:${contact.email}`}
                                     className="underline underline-offset-4"
                                 >
                                     say hello
-                                </a>{" "}
+                                </a>{' '}
                                 by email.
                             </motion.p>
                         </motion.li>

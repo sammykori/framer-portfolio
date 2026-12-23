@@ -1,11 +1,12 @@
 "use client"
+import Link from "next/link"
 import { motion } from "motion/react"
 import { staggerParent, staggerChildFadeUp } from "@/motion"
 
 const stats = [
-    { value: "6+", label: "years building full stack products" },
-    { value: "30+", label: "production apps, APIs and dashboards shipped" },
-    { value: "Now", label: "leading AI governance and responsible AI" },
+    { value: "5+", label: "years shipping web and mobile products" },
+    { value: "200+", label: "clients on a platform I modernised" },
+    { value: "20+", label: "client sites running on a CMS I extend" },
 ]
 
 function PortfolioHero() {
@@ -20,42 +21,42 @@ function PortfolioHero() {
                 variants={staggerChildFadeUp}
                 className="text-sm md:text-lg tracking-widest text-orange-600"
             >
-                FULL STACK DEVELOPER → AI GOVERNANCE LEAD
+                SENIOR FULL STACK &amp; PRODUCT ENGINEER
             </motion.p>
             <motion.h1
                 variants={staggerChildFadeUp}
                 className="w-full lg:w-3/4 text-3xl md:text-6xl 2xl:text-7xl font-bold leading-tight"
             >
-                I&apos;ve built the systems. Now I help make sure AI is built{" "}
-                <span className="text-orange-600">responsibly</span>.
+                I turn messy problems into products people{" "}
+                <span className="text-orange-700">actually use</span>.
             </motion.h1>
             <motion.p
                 variants={staggerChildFadeUp}
                 className="w-full lg:w-2/3 text-lg md:text-2xl text-gray-700"
             >
-                Years of shipping software end to end, from databases and APIs
-                to interfaces and deployments, taught me where data comes from,
-                where shortcuts get taken and where things break. That&apos;s
-                what I bring to AI governance: I can read a model card, question
-                a data pipeline, and turn policy into controls that engineers
-                will actually adopt.
+                From race-safe promotion engines and AI assistants on Amazon
+                Bedrock to design systems and CMS tooling, I own products end to
+                end: data models, APIs, interfaces and deployments. I care about
+                what&apos;s worth building as much as how to build it, and
+                I&apos;m increasingly interested in how AI gets shipped safely
+                and accountably.
             </motion.p>
             <motion.div
                 variants={staggerChildFadeUp}
                 className="flex flex-col sm:flex-row gap-4 pt-2"
             >
                 <a
-                    href="#governance"
-                    className="border border-black bg-black text-orange-100 px-6 py-3 hover:bg-orange-600 hover:border-orange-600 transition-colors"
-                >
-                    AI GOVERNANCE WORK
-                </a>
-                <a
                     href="#fullstack"
-                    className="border border-black px-6 py-3 hover:bg-black hover:text-orange-100 transition-colors"
+                    className="border border-black bg-black text-orange-100 px-6 py-3 hover:bg-orange-700 hover:border-orange-700 transition-colors"
                 >
                     FULL STACK PROJECTS
                 </a>
+                <Link
+                    href="/cv"
+                    className="border border-black px-6 py-3 hover:bg-black hover:text-orange-100 transition-colors"
+                >
+                    VIEW CV
+                </Link>
             </motion.div>
             <motion.ul
                 variants={staggerParent}

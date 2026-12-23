@@ -1,15 +1,15 @@
-import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
-import { notFound } from "next/navigation"
-import * as motion from "motion/react-client"
-import { Icon } from "@iconify/react"
-import { staggerParent, staggerChildFadeUp } from "@/motion"
-import { formatPostDate } from "@/data/blog"
-import { getAllPosts, getPost } from "@/lib/blog"
-import Markdown from "@/components/blog/Markdown"
-import CommentForm from "@/components/blog/CommentForm"
-import Tag from "@/components/portfolio/Tag"
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import * as motion from 'motion/react-client'
+import { Icon } from '@iconify/react'
+import { staggerParent, staggerChildFadeUp } from '@/motion'
+import { formatPostDate } from '@/data/blog'
+import { getAllPosts, getPost } from '@/lib/blog'
+import Markdown from '@/components/blog/Markdown'
+import CommentForm from '@/components/blog/CommentForm'
+import Tag from '@/components/portfolio/Tag'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -22,8 +22,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const post = getPost((await params).id)
     return post
-        ? { title: `${post.title} | Sammy Kori`, description: post.subtitle }
-        : { title: "Not found" }
+        ? {
+              title: post.title,
+              description: post.subtitle,
+              openGraph: {
+                  type: 'article',
+                  publishedTime: post.date,
+                  images: [post.image],
+              },
+          }
+        : { title: 'Not found' }
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -73,7 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 alt="Sammy Kori"
                                 fill
                                 sizes="48px"
-                                style={{ objectPosition: "10% -50%" }}
+                                style={{ objectPosition: '10% -50%' }}
                                 className="rounded-full object-cover"
                             />
                         </div>
