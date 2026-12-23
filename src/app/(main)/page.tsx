@@ -1,4 +1,4 @@
-'use client'
+"use client"
 import {
     motion,
     transform,
@@ -6,20 +6,20 @@ import {
     useMotionValue,
     useScroll,
     useTransform,
-} from 'motion/react'
-import { staggerParent, staggerChildX, slideUp } from '@/motion'
-import { useEffect, useRef } from 'react'
-import FlippingText from '@/components/home/FlippingText'
-import Image from 'next/image'
-import Link from 'next/link'
-import { contact } from '@/data/contact'
+} from "motion/react"
+import { staggerParent, staggerChildX, slideUp } from "@/motion"
+import { useEffect, useRef } from "react"
+import FlippingText from "@/components/home/FlippingText"
+import Image from "next/image"
+import Link from "next/link"
+import { contact } from "@/data/contact"
 
 export default function Home() {
     const reduceMotion = useReducedMotion()
     const containerRef = useRef(null)
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ['start start', 'end end'],
+        offset: ["start start", "end end"],
     })
     const text1p1Opacity = useTransform(scrollYProgress, [0, 0.04], [1, 0])
     const text1p2Opacity = useTransform(scrollYProgress, [0, 0.04], [0, 1])
@@ -84,10 +84,10 @@ export default function Home() {
         measure()
         const observer = new ResizeObserver(measure)
         observer.observe(track)
-        window.addEventListener('resize', measure)
+        window.addEventListener("resize", measure)
         return () => {
             observer.disconnect()
-            window.removeEventListener('resize', measure)
+            window.removeEventListener("resize", measure)
         }
     }, [scrollDistance])
 
@@ -136,7 +136,7 @@ export default function Home() {
                                     textOpacity={text1p2Opacity}
                                     textRotate={text1p2Rotate}
                                 >
-                                    I&apos;m{' '}
+                                    I&apos;m{" "}
                                     <span className="text-orange-600">
                                         Sammy Kori
                                     </span>
@@ -206,7 +206,7 @@ export default function Home() {
                                 style={{
                                     opacity: text5p1Opacity,
                                     rotateX: reduceMotion ? 0 : text5p1Rotate,
-                                    transformOrigin: 'top',
+                                    transformOrigin: "top",
                                 }}
                                 className="text-2xl md:text-4xl whitespace-nowrap"
                             >
@@ -214,14 +214,21 @@ export default function Home() {
                             </motion.p>
                         </motion.div>
                     </div>
-                    <motion.div className="relative h-full w-screen md:w-[80vw] shrink-0">
+                    {/*
+                      Track = padding + text + image + text + padding. For the
+                      face to be cut exactly in half at both ends of the scroll,
+                      the image's centre must sit at 100vw and the track must be
+                      200vw wide. With md:px-20 (5rem each side) and 60vw text
+                      panels, that leaves calc(80vw - 10rem) for the image.
+                    */}
+                    <motion.div className="relative h-full w-screen md:w-[calc(80vw-10rem)] shrink-0">
                         <Image
                             src="/img/main_img.png"
                             alt="Portrait of Sammy Kori"
                             fill
                             style={{
-                                objectFit: 'contain',
-                                objectPosition: 'bottom',
+                                objectFit: "contain",
+                                objectPosition: "bottom",
                             }}
                             className="object-contain"
                         />
@@ -282,10 +289,10 @@ export default function Home() {
                                     textOpacity={text3d2Opacity}
                                     textRotate={text3d2Rotate}
                                 >
-                                    football{' '}
+                                    football{" "}
                                     <span className="inline-block cursor-pointer hover:animate-bounce">
                                         ⚽️
-                                    </span>{' '}
+                                    </span>{" "}
                                     and
                                 </FlippingText>
                             </motion.li>
@@ -303,7 +310,7 @@ export default function Home() {
                                     textOpacity={text4d2Opacity}
                                     textRotate={text4d2Rotate}
                                 >
-                                    8 ball pool{' '}
+                                    8 ball pool{" "}
                                     <span className="inline-block cursor-pointer hover:animate-spin">
                                         🎱
                                     </span>
@@ -329,7 +336,7 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By day, I&apos;m at{' '}
+                                By day, I&apos;m at{" "}
                                 <a
                                     href="https://earthstormmedia.com"
                                     target="_blank"
@@ -353,7 +360,7 @@ export default function Home() {
                                 }}
                             >
                                 By night, I run my product studio, Webbed
-                                Global, where I&apos;m building{' '}
+                                Global, where I&apos;m building{" "}
                                 <a
                                     href="https://borderless.app"
                                     target="_blank"
@@ -375,13 +382,13 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                In between, I{' '}
+                                In between, I{" "}
                                 <Link
                                     href="/blog"
                                     className="underline underline-offset-4"
                                 >
                                     write
-                                </Link>{' '}
+                                </Link>{" "}
                                 about building products, the tools I pick up
                                 along the way, and how AI governance is changing
                                 what responsible engineering looks like.
@@ -405,7 +412,7 @@ export default function Home() {
                                 }}
                             >
                                 Let&apos;s build something thoughtful together.
-                                Find me on{' '}
+                                Find me on{" "}
                                 <a
                                     href={contact.linkedin}
                                     target="_blank"
@@ -414,7 +421,7 @@ export default function Home() {
                                 >
                                     LinkedIn
                                 </a>
-                                , see what I&apos;m shipping on{' '}
+                                , see what I&apos;m shipping on{" "}
                                 <a
                                     href={contact.github}
                                     target="_blank"
@@ -423,13 +430,13 @@ export default function Home() {
                                 >
                                     GitHub
                                 </a>
-                                , or just{' '}
+                                , or just{" "}
                                 <a
                                     href={`mailto:${contact.email}`}
                                     className="underline underline-offset-4"
                                 >
                                     say hello
-                                </a>{' '}
+                                </a>{" "}
                                 by email.
                             </motion.p>
                         </motion.li>
