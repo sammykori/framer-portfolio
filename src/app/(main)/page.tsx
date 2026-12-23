@@ -64,7 +64,7 @@ export default function Home() {
     const text5p1Opacity = useTransform(scrollYProgress, [0.12, 0.17], [1, 0])
     const text5p1Rotate = useTransform(scrollYProgress, [0.12, 0.17], [0, 90])
 
-    const text6p1Opacity = useTransform(scrollYProgress, [0.96, 1], [0, 1])
+    const text6p1Opacity = useTransform(scrollYProgress, [0.5, 1], [0, 1])
     const text6p1Rotate = useTransform(scrollYProgress, [0.96, 1], [0, 90])
 
     const imageOpacity = useTransform(scrollYProgress, [0.05, 0.16], [0, 1])
@@ -327,12 +327,15 @@ export default function Home() {
                         </motion.ul>
                     </div>
                 </motion.section>
-                <motion.section className="absolute bottom-0 h-[100vh] w-[100vw] bg-linear-to-b from-transparent from-10% via-orange-100 to-orange-200">
+                {/* Pinned to the bottom of the scroll area and at least a screen tall;
+                    grows upward when the text needs more room (phones), so
+                    it never spills past the page onto the white layout. */}
+                <motion.section className="absolute bottom-0 min-h-screen w-[100vw] bg-linear-to-b from-transparent from-10% via-orange-100 to-orange-200">
                     <motion.ul
                         variants={staggerParent}
                         initial="hidden"
                         animate="visible"
-                        className="w-full md:w-2/3 ml-auto flex flex-col text-xl md:text-2xl py-40 text-left px-20 gap-4"
+                        className="w-full md:w-2/3 ml-auto flex flex-col text-xl md:text-2xl py-20 md:py-40 text-left px-4 md:px-20 gap-4"
                     >
                         <motion.li
                             variants={staggerChildX}
