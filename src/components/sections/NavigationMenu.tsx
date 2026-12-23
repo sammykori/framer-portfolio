@@ -1,27 +1,27 @@
-"use client"
-import Link from "next/link"
-import { slideDown, staggerParent, staggerChildX, fade } from "@/motion"
-import { motion } from "motion/react"
-import { Icon } from "@iconify/react"
-import { useState } from "react"
-import { usePathname } from "next/navigation"
-import { contact } from "@/data/contact"
+'use client'
+import Link from 'next/link'
+import { slideDown, staggerParent, staggerChildX, fade } from '@/motion'
+import { motion } from 'motion/react'
+import { Icon } from '@iconify/react'
+import { useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { contact } from '@/data/contact'
 
 // One list for desktop and mobile so they can't drift apart again
 const links = [
-    { name: "HOME", href: "/" },
-    { name: "PORTFOLIO", href: "/portfolio" },
-    { name: "CV", href: "/cv" },
-    { name: "BLOG", href: "/blog" },
+    { name: 'HOME', href: '/' },
+    { name: 'PORTFOLIO', href: '/portfolio' },
+    { name: 'CV', href: '/cv' },
+    { name: 'BLOG', href: '/blog' },
 ]
 
 const socials = [
-    { name: "GitHub", href: contact.github, icon: "mdi:github" },
-    { name: "LinkedIn", href: contact.linkedin, icon: "mdi:linkedin" },
+    { name: 'GitHub', href: contact.github, icon: 'mdi:github' },
+    { name: 'LinkedIn', href: contact.linkedin, icon: 'mdi:linkedin' },
 ]
 
 const isActive = (pathname: string, href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href)
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
 
 function NavigationMenu() {
     const [isOpen, setIsOpen] = useState(false)
@@ -51,13 +51,13 @@ function NavigationMenu() {
                     initial="hidden"
                     animate="visible"
                     className="md:hidden"
-                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
                     aria-expanded={isOpen}
                     aria-controls="mobile-menu"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <Icon
-                        icon={isOpen ? "mdi:close" : "mdi:menu"}
+                        icon={isOpen ? 'mdi:close' : 'mdi:menu'}
                         className="text-3xl"
                         aria-hidden
                     />
@@ -74,8 +74,8 @@ function NavigationMenu() {
                             <motion.li key={link.name} variants={staggerChildX}>
                                 <Link
                                     href={link.href}
-                                    aria-current={active ? "page" : undefined}
-                                    className={active ? "text-orange-700" : ""}
+                                    aria-current={active ? 'page' : undefined}
+                                    className={active ? 'text-orange-700' : ''}
                                 >
                                     {link.name}
                                 </Link>
@@ -130,10 +130,10 @@ function NavigationMenu() {
                                         href={link.href}
                                         onClick={close}
                                         aria-current={
-                                            active ? "page" : undefined
+                                            active ? 'page' : undefined
                                         }
                                         className={
-                                            active ? "text-orange-700" : ""
+                                            active ? 'text-orange-700' : ''
                                         }
                                     >
                                         {link.name}

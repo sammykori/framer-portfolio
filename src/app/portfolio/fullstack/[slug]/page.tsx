@@ -1,12 +1,12 @@
-import type { Metadata } from "next"
-import { notFound } from "next/navigation"
-import DetailView from "@/components/portfolio/DetailView"
-import ProjectMediaView from "@/components/portfolio/ProjectMediaView"
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import DetailView from '@/components/portfolio/DetailView'
+import ProjectMediaView from '@/components/portfolio/ProjectMediaView'
 import {
     formatDate,
     fullstackProjects,
     getFullstackProject,
-} from "@/data/portfolio"
+} from '@/data/portfolio'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const project = getFullstackProject((await params).slug)
     return project
         ? { title: project.name, description: project.summary }
-        : { title: "Not found" }
+        : { title: 'Not found' }
 }
 
 export default async function FullstackDetailPage({ params }: Props) {
@@ -29,28 +29,28 @@ export default async function FullstackDetailPage({ params }: Props) {
     const gallery = project.media?.length
         ? project.media
         : project.image
-          ? [{ type: "image" as const, src: project.image, alt: project.name }]
+          ? [{ type: 'image' as const, src: project.image, alt: project.name }]
           : []
 
     return (
         <main className="flex-1 w-full bg-orange-100 font-nixie px-4 md:px-20 pb-20">
             <DetailView
                 eyebrow={
-                    project.featured ? "FEATURED PROJECT" : "FULL STACK PROJECT"
+                    project.featured ? 'FEATURED PROJECT' : 'FULL STACK PROJECT'
                 }
                 title={project.name}
                 summary={project.summary}
                 meta={[
-                    { label: "COMPANY", value: project.company },
-                    { label: "ROLE", value: project.role },
-                    { label: "DATE", value: formatDate(project.date) },
+                    { label: 'COMPANY', value: project.company },
+                    { label: 'ROLE', value: project.role },
+                    { label: 'DATE', value: formatDate(project.date) },
                 ]}
                 media={
                     <div className="flex flex-col gap-4">
                         {(gallery.length ? gallery : [undefined]).map(
                             (item, index) => (
                                 <div
-                                    key={item?.src ?? "fallback"}
+                                    key={item?.src ?? 'fallback'}
                                     className="w-full aspect-video border border-orange-600 p-2"
                                 >
                                     <div className="w-full h-full bg-orange-200 relative overflow-hidden">

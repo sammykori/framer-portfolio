@@ -1,8 +1,8 @@
-import PortfolioHero from "@/components/portfolio/PortfolioHero"
-import SectionHeading from "@/components/portfolio/SectionHeading"
-import ProjectGrid from "@/components/portfolio/ProjectGrid"
-import FeaturedProject from "@/components/portfolio/FeaturedProject"
-import { featuredProject, otherProjects } from "@/data/portfolio"
+import PortfolioHero from '@/components/portfolio/PortfolioHero'
+import SectionHeading from '@/components/portfolio/SectionHeading'
+import ProjectGrid from '@/components/portfolio/ProjectGrid'
+import FeaturedProject from '@/components/portfolio/FeaturedProject'
+import { featuredProject, otherProjects } from '@/data/portfolio'
 
 export default function PortfolioPage() {
     return (
