@@ -55,6 +55,9 @@
         "**/*.{js,jsx,ts,tsx}": [
             "npx eslint --fix",
             "npx prettier --write"
+        ],
+        "**/*.{json,md,css,yml,yaml}": [
+            "npx prettier --write"
         ]
     }
 }

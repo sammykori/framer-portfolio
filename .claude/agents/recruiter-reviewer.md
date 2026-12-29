@@ -44,6 +44,7 @@ Then a table of findings, most important first, with **at most 15 rows**:
 | # | Priority | Area | Problem (as the recruiter/manager experiences it) | Evidence (`file:line`) | Suggested fix | Effort (S/M/L) |
 
 Priority is one of:
+
 - **P0**: costs interviews (unclear role, broken link, no contact route, placeholder metadata)
 - **P1**: weakens credibility
 - **P2**: polish

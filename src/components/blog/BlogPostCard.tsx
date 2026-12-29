@@ -33,7 +33,7 @@ function BlogPostCard({ post }: BlogPostCardProps) {
                     </div>
                 </motion.div>
                 <div className="flex justify-between items-baseline gap-4 pt-4">
-                    <h3 className="text-2xl font-bold group-hover:text-orange-600 transition-colors">
+                    <h3 className="text-2xl font-bold group-hover:text-orange-600 font-bold transition-colors">
                         {post.title}
                     </h3>
                     <span className="text-gray-700 whitespace-nowrap">

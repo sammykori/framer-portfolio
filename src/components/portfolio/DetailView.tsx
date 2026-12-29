@@ -42,7 +42,7 @@ function DetailView({
             <motion.div variants={staggerChildFadeUp}>
                 <Link
                     href="/portfolio"
-                    className="inline-flex items-center gap-2 hover:text-orange-600 transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-orange-600 font-bold transition-colors"
                 >
                     <Icon icon="mdi:arrow-left" /> BACK TO PORTFOLIO
                 </Link>
@@ -52,7 +52,7 @@ function DetailView({
                 variants={staggerChildFadeUp}
                 className="flex flex-col gap-4"
             >
-                <span className="text-sm tracking-widest text-orange-600">
+                <span className="text-sm tracking-widest text-orange-600 font-bold">
                     {eyebrow}
                 </span>
                 <h1 className="text-3xl md:text-6xl font-bold">{title}</h1>
@@ -115,7 +115,7 @@ function DetailView({
                         >
                             <Icon
                                 icon="mdi:arrow-right"
-                                className="text-orange-600 mt-1 shrink-0"
+                                className="text-orange-600 font-bold mt-1 shrink-0"
                             />
                             {entry}
                         </motion.li>

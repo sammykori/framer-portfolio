@@ -1,10 +1,10 @@
-import NavigationMenu from '@/components/sections/NavigationMenu'
-import type { Metadata } from 'next'
+import NavigationMenu from "@/components/sections/NavigationMenu"
+import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-    title: { absolute: 'Blog | Sammy Kori', template: '%s | Sammy Kori' },
+    title: { absolute: "Blog | Sammy Kori", template: "%s | Sammy Kori" },
     description:
-        'Sammy Kori writes about AI governance, responsible AI and building software.',
+        "Sammy Kori writes about AI governance, responsible AI and building software.",
 }
 
 export default function DashboardLayout({
@@ -14,9 +14,10 @@ export default function DashboardLayout({
 }) {
     return (
         <div className="flex flex-col min-h-screen bg-orange-100">
-            <div className="sticky z-50 top-0 flex overflow-hidden flex-col w-full ">
+            {/* No overflow-hidden here: it clips the mobile menu panel */}
+            <header className="sticky top-0 left-0 z-50 w-full">
                 <NavigationMenu />
-            </div>
+            </header>
             {children}
         </div>
     )

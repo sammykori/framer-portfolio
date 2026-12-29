@@ -1,27 +1,27 @@
-'use client'
-import Link from 'next/link'
-import { slideDown, staggerParent, staggerChildX, fade } from '@/motion'
-import { motion } from 'motion/react'
-import { Icon } from '@iconify/react'
-import { useState } from 'react'
-import { usePathname } from 'next/navigation'
-import { contact } from '@/data/contact'
+"use client"
+import Link from "next/link"
+import { slideDown, staggerParent, staggerChildX, fade } from "@/motion"
+import { motion } from "motion/react"
+import { Icon } from "@iconify/react"
+import { useState } from "react"
+import { usePathname } from "next/navigation"
+import { contact } from "@/data/contact"
 
 // One list for desktop and mobile so they can't drift apart again
 const links = [
-    { name: 'HOME', href: '/' },
-    { name: 'PORTFOLIO', href: '/portfolio' },
-    { name: 'CV', href: '/cv' },
-    { name: 'BLOG', href: '/blog' },
+    { name: "HOME", href: "/" },
+    { name: "PORTFOLIO", href: "/portfolio" },
+    { name: "CV", href: "/cv" },
+    { name: "BLOG", href: "/blog" },
 ]
 
 const socials = [
-    { name: 'GitHub', href: contact.github, icon: 'mdi:github' },
-    { name: 'LinkedIn', href: contact.linkedin, icon: 'mdi:linkedin' },
+    { name: "GitHub", href: contact.github, icon: "mdi:github" },
+    { name: "LinkedIn", href: contact.linkedin, icon: "mdi:linkedin" },
 ]
 
 const isActive = (pathname: string, href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+    href === "/" ? pathname === "/" : pathname.startsWith(href)
 
 function NavigationMenu() {
     const [isOpen, setIsOpen] = useState(false)
@@ -50,14 +50,14 @@ function NavigationMenu() {
                     variants={fade}
                     initial="hidden"
                     animate="visible"
-                    className="md:hidden"
-                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                    className="lg:hidden"
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-menu"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <Icon
-                        icon={isOpen ? 'mdi:close' : 'mdi:menu'}
+                        icon={isOpen ? "mdi:close" : "mdi:menu"}
                         className="text-3xl"
                         aria-hidden
                     />
@@ -66,7 +66,7 @@ function NavigationMenu() {
                     variants={staggerParent}
                     initial="hidden"
                     animate="visible"
-                    className="flex-row items-center gap-6 lg:gap-8 text-xl lg:text-2xl hidden md:flex"
+                    className="flex-row items-center gap-5 xl:gap-8 text-lg xl:text-2xl hidden lg:flex"
                 >
                     {links.map((link) => {
                         const active = isActive(pathname, link.href)
@@ -74,8 +74,12 @@ function NavigationMenu() {
                             <motion.li key={link.name} variants={staggerChildX}>
                                 <Link
                                     href={link.href}
-                                    aria-current={active ? 'page' : undefined}
-                                    className={active ? 'text-orange-700' : ''}
+                                    aria-current={active ? "page" : undefined}
+                                    className={
+                                        active
+                                            ? "text-orange-700 font-bold"
+                                            : ""
+                                    }
                                 >
                                     {link.name}
                                 </Link>
@@ -98,20 +102,12 @@ function NavigationMenu() {
                             </a>
                         </motion.li>
                     ))}
-                    <motion.li variants={staggerChildX}>
-                        <a
-                            href={`mailto:${contact.email}`}
-                            className="border border-orange-700 px-4 py-1 text-orange-700 hover:bg-orange-700 hover:text-orange-50 transition-colors"
-                        >
-                            CONTACT
-                        </a>
-                    </motion.li>
                 </motion.ul>
             </motion.nav>
             {isOpen && (
                 <motion.div
                     id="mobile-menu"
-                    className="inset-0 absolute top-20 w-full bg-white h-screen flex z-50 px-4 md:hidden"
+                    className="absolute inset-x-0 top-full w-full bg-orange-100 h-screen flex z-50 px-4 lg:hidden"
                 >
                     <motion.ul
                         variants={staggerParent}
@@ -130,10 +126,12 @@ function NavigationMenu() {
                                         href={link.href}
                                         onClick={close}
                                         aria-current={
-                                            active ? 'page' : undefined
+                                            active ? "page" : undefined
                                         }
                                         className={
-                                            active ? 'text-orange-700' : ''
+                                            active
+                                                ? "text-orange-700 font-bold"
+                                                : ""
                                         }
                                     >
                                         {link.name}
@@ -141,11 +139,7 @@ function NavigationMenu() {
                                 </motion.li>
                             )
                         })}
-                        <motion.li variants={staggerChildX}>
-                            <a href={`mailto:${contact.email}`} onClick={close}>
-                                CONTACT
-                            </a>
-                        </motion.li>
+
                         <motion.li
                             variants={staggerChildX}
                             className="flex gap-6"

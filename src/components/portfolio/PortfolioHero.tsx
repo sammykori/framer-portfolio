@@ -6,7 +6,7 @@ import { staggerParent, staggerChildFadeUp } from "@/motion"
 const stats = [
     { value: "5+", label: "years shipping web and mobile products" },
     { value: "200+", label: "clients on a platform I modernised" },
-    { value: "20+", label: "client sites running on a CMS I extend" },
+    { value: "20+", label: "client sites running on a CMS I built" },
 ]
 
 function PortfolioHero() {
@@ -19,7 +19,7 @@ function PortfolioHero() {
         >
             <motion.p
                 variants={staggerChildFadeUp}
-                className="text-sm md:text-lg tracking-widest text-orange-600"
+                className="text-sm md:text-lg tracking-widest text-orange-600 font-bold"
             >
                 SENIOR FULL STACK &amp; PRODUCT ENGINEER
             </motion.p>
@@ -28,7 +28,7 @@ function PortfolioHero() {
                 className="w-full lg:w-3/4 text-3xl md:text-6xl 2xl:text-7xl font-bold leading-tight"
             >
                 I turn messy problems into products people{" "}
-                <span className="text-orange-700">actually use</span>.
+                <span className="text-orange-700 font-bold">actually use</span>.
             </motion.h1>
             <motion.p
                 variants={staggerChildFadeUp}

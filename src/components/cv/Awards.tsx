@@ -6,7 +6,7 @@ function Awards() {
             </h2>
             <div className="flex flex-col gap-10">
                 <div className="flex-col flex gap-4">
-                    <ol className="text-xl md:text-2xl text-justify list-inside list-disc mt-4">
+                    <ol className="text-xl md:text-2xl list-inside list-disc mt-4">
                         <li>
                             First Prize for Best Solution to Cashew Supply Chain
                             Challenges in Ghana - United States Peace Corps

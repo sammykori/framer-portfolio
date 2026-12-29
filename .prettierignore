@@ -4,3 +4,5 @@ build
 .next
 out
 coverage
+pnpm-lock.yaml
+package-lock.json

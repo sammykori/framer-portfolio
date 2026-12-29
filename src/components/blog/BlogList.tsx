@@ -27,7 +27,7 @@ function BlogList({ posts }: BlogListProps) {
                             className={`whitespace-nowrap border px-4 py-2 text-sm tracking-widest transition-colors ${
                                 active === filter
                                     ? "border-black bg-black text-orange-100"
-                                    : "border-orange-600 text-orange-700 hover:bg-orange-200/60"
+                                    : "border-orange-600 text-orange-700 font-bold hover:bg-orange-200/60"
                             }`}
                         >
                             {filter.toUpperCase()}
