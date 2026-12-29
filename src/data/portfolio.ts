@@ -30,7 +30,7 @@ export type FullstackProject = {
 }
 
 const byNewest = <T extends { date: string }>(items: T[]) =>
-    [...items].sort((a, b) => dayjs(b.date).diff(dayjs(a.date)))
+    [...items].sort((b, a) => dayjs(b.date).diff(dayjs(a.date)))
 
 const fullstackProjects = byNewest(portfolio.fullstack as FullstackProject[])
 const featuredProject = fullstackProjects.find((project) => project.featured)

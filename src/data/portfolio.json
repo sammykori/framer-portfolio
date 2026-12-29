@@ -64,34 +64,11 @@
             ]
         },
         {
-            "slug": "liga",
-            "name": "Liga",
-            "company": "Webbed Global",
-            "role": "Co-founder & Developer",
-            "date": "2025-02-01",
-            "image": "/img/portfolio/liga-card.jpg",
-            "tools": [
-                "Next.js",
-                "TypeScript",
-                "PostgreSQL",
-                "Prisma",
-                "Stripe"
-            ],
-            "summary": "Invoicing and bookkeeping platform for UK small businesses.",
-            "overview": "Ledgerly helps sole traders and small businesses send invoices, track expenses and prepare for Making Tax Digital. I led the build from architecture to launch, owning the API, the billing integration and the dashboard UI.",
-            "highlights": [
-                "Stripe billing with automated dunning and VAT handling",
-                "Row-level security on a multi-tenant PostgreSQL schema",
-                "Lighthouse performance score above 95 on key pages"
-            ],
-            "link": "https://liga-app.com"
-        },
-        {
             "slug": "quantum",
             "name": "Quantum Website",
             "company": "Quantum",
             "role": "Full Stack Developer",
-            "date": "2024-07-01",
+            "date": "2024",
             "image": "/img/portfolio/quantum-card.png",
             "tools": ["React", "Node.js", "Express", "MongoDB", "Mapbox"],
             "summary": "Delivery route planning and live driver tracking.",
@@ -108,7 +85,7 @@
             "name": "Charles Fox",
             "company": "Quantum",
             "role": "Full Stack Developer",
-            "date": "2023-10-01",
+            "date": "2024",
             "image": "/img/portfolio/charlesfox-card.png",
             "tools": ["Vue", "Nuxt", "Tailwind CSS", "Firebase"],
             "summary": "Patient queueing and appointment check-in for clinics.",
@@ -124,7 +101,7 @@
             "name": "Jack Rabbit Rewards Portal",
             "company": "Quantum",
             "role": "Full Stack Developer",
-            "date": "2023-03-01",
+            "date": "2024",
             "image": "/img/portfolio/jr-card.png",
             "tools": ["React", "GraphQL", "Apollo", "Python", "Django"],
             "summary": "Learning management dashboard for coding bootcamps.",
@@ -165,7 +142,7 @@
             "name": "FocalPoint Fires Shopify App",
             "company": "Earthstorm Media",
             "role": "Full Stack Developer",
-            "date": "2022-06-01",
+            "date": "2026",
             "image": "/img/portfolio/focalpoint-card.jpg",
             "tools": ["Node.js", "NestJS", "Redis", "AWS", "Docker"],
             "summary": "Inventory forecasting and low-stock alerts for retail stores.",
