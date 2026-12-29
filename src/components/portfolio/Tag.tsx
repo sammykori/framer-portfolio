@@ -9,7 +9,7 @@ function Tag({ children, variant = "outline" }: TagProps) {
             className={`inline-block whitespace-nowrap px-2 py-0.5 text-xs md:text-sm border ${
                 variant === "solid"
                     ? "bg-orange-600 border-orange-600 text-orange-50"
-                    : "border-orange-600 text-orange-700"
+                    : "border-orange-600 text-orange-700 font-bold"
             }`}
         >
             {children}

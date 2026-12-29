@@ -75,7 +75,11 @@ function NavigationMenu() {
                                 <Link
                                     href={link.href}
                                     aria-current={active ? "page" : undefined}
-                                    className={active ? "text-orange-700" : ""}
+                                    className={
+                                        active
+                                            ? "text-orange-700 font-bold"
+                                            : ""
+                                    }
                                 >
                                     {link.name}
                                 </Link>
@@ -98,20 +102,12 @@ function NavigationMenu() {
                             </a>
                         </motion.li>
                     ))}
-                    <motion.li variants={staggerChildX}>
-                        <a
-                            href={`mailto:${contact.email}`}
-                            className="border border-orange-700 px-4 py-1 text-orange-700 hover:bg-orange-700 hover:text-orange-50 transition-colors"
-                        >
-                            CONTACT
-                        </a>
-                    </motion.li>
                 </motion.ul>
             </motion.nav>
             {isOpen && (
                 <motion.div
                     id="mobile-menu"
-                    className="inset-0 absolute top-20 w-full bg-white h-screen flex z-50 px-4 lg:hidden"
+                    className="absolute inset-x-0 top-full w-full bg-orange-100 h-screen flex z-50 px-4 lg:hidden"
                 >
                     <motion.ul
                         variants={staggerParent}
@@ -133,7 +129,9 @@ function NavigationMenu() {
                                             active ? "page" : undefined
                                         }
                                         className={
-                                            active ? "text-orange-700" : ""
+                                            active
+                                                ? "text-orange-700 font-bold"
+                                                : ""
                                         }
                                     >
                                         {link.name}
@@ -141,11 +139,7 @@ function NavigationMenu() {
                                 </motion.li>
                             )
                         })}
-                        <motion.li variants={staggerChildX}>
-                            <a href={`mailto:${contact.email}`} onClick={close}>
-                                CONTACT
-                            </a>
-                        </motion.li>
+
                         <motion.li
                             variants={staggerChildX}
                             className="flex gap-6"

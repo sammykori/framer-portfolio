@@ -17,7 +17,7 @@ function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
             viewport={{ once: true, amount: 0.5 }}
             className="w-full flex flex-col gap-3 pb-10"
         >
-            <span className="text-sm tracking-widest text-orange-600">
+            <span className="text-sm tracking-widest text-orange-600 font-bold">
                 {eyebrow}
             </span>
             <h2 className="text-3xl md:text-5xl font-bold">{title}</h2>

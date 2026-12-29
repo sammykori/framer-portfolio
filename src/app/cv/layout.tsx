@@ -13,10 +13,11 @@ export default function DashboardLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="flex flex-col min-h-screen bg-white">
-            <div className="sticky top-0 z-50 flex overflow-hidden flex-col w-full ">
+        <div className="flex flex-col min-h-screen bg-orange-100">
+            {/* No overflow-hidden here: it clips the mobile menu panel */}
+            <header className="sticky top-0 left-0 z-50 w-full">
                 <NavigationMenu />
-            </div>
+            </header>
             {children}
         </div>
     )

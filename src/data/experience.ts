@@ -11,12 +11,12 @@ const experienceData: Job[] = [
     {
         company: "Earthstorm Media",
         role: "Full Stack Developer",
-        duration: "Apr 2026 - Present",
+        duration: "Apr 2026 - Dec 2026",
         responsibilities: [
-            "Lead a team of two developers, setting priorities, defining technical standards and reviewing all code before release.",
             "Built and launched a custom Shopify theme for client Focalpoint in 6 weeks, creating reusable Liquid sections and components that moved them off a legacy website onto a platform their team runs without developer help.",
             "Extended Alaska, the in-house CMS behind 20+ client sites, with a configurable multi-level mega menu builder so editors can create complex navigation without code changes.",
             "Built a media portal in Alaska integrated with the YouTube API, now used by Romans International to publish and manage video content directly from the CMS.",
+            "Lead a team of two developers, setting priorities, defining technical standards and reviewing all code before release.",
         ],
         imageUrl: "/esm.jpeg",
     },

@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <motion.div variants={staggerChildFadeUp}>
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 hover:text-orange-600 transition-colors"
+                        className="inline-flex items-center gap-2 hover:text-orange-600 font-bold transition-colors"
                     >
                         <Icon icon="mdi:arrow-left" /> BACK TO BLOG
                     </Link>
@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
                     variants={staggerChildFadeUp}
                     className="flex flex-col gap-4 border-t border-orange-600 pt-10"
                 >
-                    <span className="text-sm tracking-widest text-orange-600">
+                    <span className="text-sm tracking-widest text-orange-600 font-bold">
                         ENJOYED THE READ?
                     </span>
                     <h2 className="text-2xl md:text-4xl font-bold">

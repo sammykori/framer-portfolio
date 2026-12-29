@@ -20,7 +20,7 @@ function FeaturedProject({ project }: FeaturedProjectProps) {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="w-full grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-14 border border-orange-600 p-2 lg:p-3"
+            className="w-full grid grid-cols-1 lg:grid-cols-1 gap-8 lg:gap-14 border border-orange-600 p-2 lg:p-3"
         >
             <motion.div
                 variants={staggerChildFadeUp}
@@ -38,7 +38,7 @@ function FeaturedProject({ project }: FeaturedProjectProps) {
             <div className="lg:col-span-2 flex flex-col gap-5 p-4 lg:p-6 lg:pl-0">
                 <motion.span
                     variants={staggerChildFadeUp}
-                    className="text-sm tracking-widest text-orange-700"
+                    className="text-sm tracking-widest text-orange-700 font-bold"
                 >
                     FEATURED PROJECT · {project.role.toUpperCase()}
                 </motion.span>
@@ -62,7 +62,7 @@ function FeaturedProject({ project }: FeaturedProjectProps) {
                         <li key={highlight} className="flex gap-3 items-start">
                             <Icon
                                 icon="mdi:arrow-right"
-                                className="text-orange-700 mt-1 shrink-0"
+                                className="text-orange-700 font-bold mt-1 shrink-0"
                                 aria-hidden
                             />
                             <span>{highlight}</span>

@@ -137,7 +137,7 @@ export default function Home() {
                                     textRotate={text1p2Rotate}
                                 >
                                     I&apos;m{" "}
-                                    <span className="text-orange-600">
+                                    <span className="text-orange-600 font-bold">
                                         Sammy Kori
                                     </span>
                                     ,
@@ -158,7 +158,7 @@ export default function Home() {
                                     textOpacity={text2p2Opacity}
                                     textRotate={text2p2Rotate}
                                 >
-                                    a senior full stack
+                                    a front end leaning
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -175,7 +175,7 @@ export default function Home() {
                                     textOpacity={text3p2Opacity}
                                     textRotate={text3p2Rotate}
                                 >
-                                    &amp; product engineer
+                                    full-stack developer
                                 </FlippingText>
                             </motion.li>
                             <motion.li
@@ -192,7 +192,7 @@ export default function Home() {
                                     textOpacity={text4p2Opacity}
                                     textRotate={text4p2Rotate}
                                 >
-                                    in London.
+                                    &amp; product engineer
                                 </FlippingText>
                             </motion.li>
                         </motion.ul>
@@ -335,7 +335,7 @@ export default function Home() {
                         variants={staggerParent}
                         initial="hidden"
                         animate="visible"
-                        className="w-full md:w-2/3 ml-auto flex flex-col text-xl md:text-2xl py-20 md:py-40 text-left px-4 md:px-20 gap-4"
+                        className="w-full md:w-5/6 lg:w-2/3 ml-auto flex flex-col text-base md:text-xl lg:text-2xl py-20 md:py-40 text-left px-4 md:px-20 gap-4"
                     >
                         <motion.li
                             variants={staggerChildX}
@@ -346,18 +346,17 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By day, I&apos;m at{" "}
-                                <a
+                                Previously at{" "}
+                                <Link
                                     href="https://earthstormmedia.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     Earthstorm Media
-                                </a>
-                                , where I lead a small dev team building Shopify
-                                storefronts, CMS features and media tools for UK
-                                businesses.
+                                </Link>{" "}
+                                building Shopify storefronts, CMS features, and
+                                media tools for UK businesses.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -369,18 +368,35 @@ export default function Home() {
                                     opacity: text6p1Opacity,
                                 }}
                             >
-                                By night, I run my product studio, Webbed
-                                Global, where I&apos;m building{" "}
-                                <a
-                                    href="https://borderless.app"
+                                Now I focus on my product studio,{" "}
+                                <Link
+                                    href="https://webbedglobal.co.uk"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
+                                >
+                                    Webbed Global
+                                </Link>
+                                , building{" "}
+                                <Link
+                                    href="https://borderless.webbedglobal.co.uk"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     Borderless
-                                </a>
-                                , an AI-powered immigration guidance app, and
-                                Loranj, a promotions engine for UK brands.
+                                </Link>
+                                , an AI-powered immigration guidance app and{" "}
+                                <Link
+                                    href="https://loranj.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
+                                >
+                                    Loranj
+                                </Link>
+                                , a promotions tech as a service for UK brands
+                                and promotions & marketing agencies.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -395,13 +411,21 @@ export default function Home() {
                                 In between, I{" "}
                                 <Link
                                     href="/blog"
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     write
                                 </Link>{" "}
-                                about building products, the tools I pick up
-                                along the way, and how AI governance is changing
-                                what responsible engineering looks like.
+                                , I create{" "}
+                                <Link
+                                    href="https://www.youtube.com/@samandraypodcast"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
+                                >
+                                    content
+                                </Link>{" "}
+                                about immigration, tech , building products, the
+                                tools I pick up along the way, and how AI
+                                governance is changing what responsible
+                                engineering looks like.
                             </motion.p>
                         </motion.li>
                         <motion.li
@@ -412,6 +436,7 @@ export default function Home() {
                                 style={{
                                     opacity: text6p1Opacity,
                                 }}
+                                className="text-2xl md:text-4xl font-bold"
                             >
                                 Let&apos;s connect
                             </motion.h2>
@@ -423,30 +448,30 @@ export default function Home() {
                             >
                                 Let&apos;s build something thoughtful together.
                                 Find me on{" "}
-                                <a
+                                <Link
                                     href={contact.linkedin}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     LinkedIn
-                                </a>
+                                </Link>
                                 , see what I&apos;m shipping on{" "}
-                                <a
+                                <Link
                                     href={contact.github}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     GitHub
-                                </a>
+                                </Link>
                                 , or just{" "}
-                                <a
+                                <Link
                                     href={`mailto:${contact.email}`}
-                                    className="underline underline-offset-4"
+                                    className="underline underline-offset-4 font-bold text-orange-700 font-bold"
                                 >
                                     say hello
-                                </a>{" "}
+                                </Link>{" "}
                                 by email.
                             </motion.p>
                         </motion.li>

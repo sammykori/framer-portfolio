@@ -20,7 +20,10 @@ function CommentForm({ slug }: { slug: string }) {
                 role="status"
                 className="border border-orange-600 p-6 text-lg flex items-center gap-3"
             >
-                <Icon icon="mdi:check" className="text-orange-600 shrink-0" />
+                <Icon
+                    icon="mdi:check"
+                    className="text-orange-600 font-bold shrink-0"
+                />
                 {state.message}
             </p>
         )

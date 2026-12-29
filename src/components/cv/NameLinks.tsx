@@ -6,7 +6,7 @@ function NameLinks() {
     return (
         <section>
             <h1 className="text-4xl md:text-7xl font-bold">SAMUEL KORI</h1>
-            <p className="mt-4 text-xl md:text-3xl text-orange-700">
+            <p className="mt-4 text-xl md:text-3xl text-orange-700 font-bold">
                 Senior Full Stack &amp; Product Engineer
             </p>
             <p className="mt-2 text-lg md:text-2xl">{contact.location}</p>
@@ -14,7 +14,7 @@ function NameLinks() {
                 <Icon icon="mdi:email-outline" className="mr-4 size-6" />
                 <a
                     href={`mailto:${contact.email}`}
-                    className="text-lg md:text-2xl "
+                    className="text-lg md:text-2xl lg:text-xl xl:text-2xl break-all"
                 >
                     {contact.email}
                 </a>

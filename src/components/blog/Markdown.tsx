@@ -15,13 +15,13 @@ const components: Components = {
             href={href}
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="underline decoration-orange-600 underline-offset-4 hover:text-orange-600 transition-colors"
+            className="underline decoration-orange-600 underline-offset-4 hover:text-orange-600 font-bold transition-colors"
         >
             {children}
         </a>
     ),
     ul: ({ children }) => (
-        <ul className="flex flex-col [&>li]:relative [&>li]:border-b [&>li]:border-orange-600/40 [&>li]:py-3 [&>li]:pl-8 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-orange-600 [&>li]:before:content-['→']">
+        <ul className="flex flex-col [&>li]:relative [&>li]:border-b [&>li]:border-orange-600/40 [&>li]:py-3 [&>li]:pl-8 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-orange-600 font-bold [&>li]:before:content-['→']">
             {children}
         </ul>
     ),
